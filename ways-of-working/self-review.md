@@ -14,7 +14,11 @@ build on. Run it again, for the staging and push checks, before pushing.
 
 **Scale it to the blast radius.** Small, reversible work gets a short pass and a one-line report.
 Work that is hard to reverse, touches security, or that others will build on gets all four passes,
-reported in full. The operator can ask for the full report on anything.
+reported in full.
+
+**"Full review"** from the operator means all four passes at full depth, reported in full,
+whatever the size of the work. The `full-review` skill in this steer's `skills/` is the same
+request as a command, for tools that support skills.
 
 ## The four passes
 

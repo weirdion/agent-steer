@@ -4,6 +4,15 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-11-27 (later) — `skills/full-review`, installed on boot
+
+At the operator's request, the steer gains `skills/` (Agent Skills format), starting with
+`full-review`, a pointer to `self-review.md`. The INDEX has a boot step to link it into the tool's
+personal skills folder, asking the operator once. Verified in Claude Code: linked into
+`~/.claude/skills`, discovered without a restart, and the real-path step is needed (text-based
+path resolution through the link points to a path that doesn't exist). Kiro and VS Code Copilot
+get confirmed on their first boot. The decision is logged.
+
 ## 2026-11-27 — Self-review: four passes, run before "done"
 
 At the operator's request, the four-way review they run by hand (checks, counter-checks, devil's

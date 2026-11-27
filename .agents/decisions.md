@@ -70,3 +70,25 @@ recommendations built on a premise nobody checked, which no diff review can catc
 
 **Not done (operator's call):** a thin skill that points to this file, for an explicit command.
 On hold; the trigger in the steer comes first.
+
+## 2026-11-27 — Skills live in the steer and install themselves on boot
+
+**Decision:** The steer gains `skills/`, holding thin pointers in the open Agent Skills format
+(`SKILL.md`). The first is `full-review`, which points to `self-review.md` and means the same as
+the operator saying "full review". Each skill only points; its content stays in the steer. On
+boot, an agent in a tool that supports personal skills checks that each one is linked into its
+personal skills folder, asks the operator once if not, and links it, never copies. A skill
+resolves its own real path before reading relative to it.
+
+**Why:** the operator works in several tools (Claude Code, Kiro IDE and CLI, VS Code Copilot),
+each pointed at a local clone of the steer, and the agents adapt to their tool on first boot.
+The skill follows the same pattern: one source, set up by whichever agent boots, with no
+per-tool list to maintain elsewhere. All three tools read `SKILL.md`. Links keep each install
+tracking the steer, where a copy would drift. Asking once keeps boot from writing outside the
+project silently. The real-path rule is there because tools that resolve paths as text
+(tested: Node `path.resolve`, Python `normpath`) turn `../../` from the link's location into a
+path that doesn't exist.
+
+**Rejected:** linking skills from dotfiles. It works only where dotfiles is installed, and it
+needs a line for every tool's skills folder.
+

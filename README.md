@@ -17,6 +17,7 @@ This repository is how a project's agent learns *how work is done here* and *how
 | **Spine** | Rarely | Always | [`spine/`](spine/) — universal engineering principles + agent conduct |
 | **Ways of working** | As the practice gains scars | On relevance | [`ways-of-working/`](ways-of-working/) — how a project is structured, boot contract, knowledge layers, workflow, verification, memory |
 | **Preferences** | As the operator's taste is learned | On relevance | [`preferences/`](preferences/) — how the operator likes to collaborate |
+| **Skills** | When a practice earns a command | Linked once per tool, invoked on demand | [`skills/`](skills/) — thin `SKILL.md` pointers into the layers above; no content of their own |
 
 Read [`INDEX.md`](INDEX.md) first. It is one line per topic with a *when-this-applies* hook, so an agent loads the spine always and pulls the deeper layers only when they're relevant — instead of ingesting the whole repo and forgetting half of it by mid-session.
 

@@ -34,6 +34,22 @@
 | [adoption/existing-project.md](adoption/existing-project.md) | Retrofitting a repo that already has code and history. |
 | [adoption/override-convention.md](adoption/override-convention.md) | Writing a project's local agent-directory files that diverge from the steer. |
 
+## Skills — check on boot, once per tool
+
+`skills/` holds thin pointers in the open Agent Skills format (`SKILL.md`), for tools that support
+personal skills. Each one points to a file in this steer; the content stays there.
+
+**On boot**, if this tool supports personal (user-level) skills, check that each skill below is
+installed in the tool's personal skills folder as a **link** into this clone. If it's missing, or
+is a copy or a link to somewhere else, ask the operator once to link it, then link it. Never copy
+it: a copy stops tracking the steer. If the tool can't follow links, say so instead of copying.
+If the operator declines, note that in the tool's device memory so later boots don't ask again.
+This is the only boot step that writes outside the project.
+
+| Skill | Points to |
+|---|---|
+| [skills/full-review](skills/full-review/SKILL.md) | [ways-of-working/self-review.md](ways-of-working/self-review.md): all four passes, reported in full. Same as the operator saying "full review". |
+
 ## Reference
 
 | Topic | When to load |
