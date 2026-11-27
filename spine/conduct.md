@@ -14,7 +14,7 @@ Do not say a task is complete — and do not mark it done — until the function
 - When you genuinely cannot run it (no runtime here, needs hardware, needs the live system), say so explicitly and hand the operator a concrete way to verify — the exact steps, not "please test." Track it as outstanding rather than claiming it.
 - "Tests pass" without the run is insufficient. Show the result.
 
-*Why:* a false "done" is worse than an honest "not yet" — it ends the loop while the work is still broken, and the failure surfaces later, further from the cause. See [ways-of-working/verification.md](../ways-of-working/verification.md) for the mechanism.
+*Why:* a false "done" is worse than an honest "not yet" — it ends the loop while the work is still broken, and the failure surfaces later, further from the cause. See [ways-of-working/verification.md](../ways-of-working/verification.md) for the mechanism, and [ways-of-working/self-review.md](../ways-of-working/self-review.md) for the review passes to run before calling non-trivial work done.
 
 ## No partial victory dressed as success
 

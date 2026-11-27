@@ -4,6 +4,14 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-11-27 — Self-review: four passes, run before "done"
+
+At the operator's request, the four-way review they run by hand (checks, counter-checks, devil's
+advocate, self-critique) is now the shape of `self-review.md`. Its trigger is "before calling
+non-trivial work done", not just before a commit. The spine's *verify before claiming done* now
+points to it, and the INDEX hook and `workflow.md` cross-link match. The decision is logged
+(revises 2026-09-17). The pointer skill is on hold.
+
 ## 2026-11-01 — Mutation pass and dependency age promoted
 
 Two practices that recurred in adopting projects after the 2026-09-17 promotion:

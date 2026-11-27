@@ -50,3 +50,23 @@ altitude, and saying no to the rest is what keeps the steer from bloating into a
 **Bonus:** the INDEX gate makes the agent-steer blog post's claim ("load the small always-on spine") honest before it ships.
 
 **The framing that resolved it:** accept vs. optimize is not one decision — it's per-layer. Pay for behavior always (always needed); pay for on-relevance content never, until its hook fires. What the test measured wasn't the cost of the design — it was the cost of the design not being followed, which is a far cheaper problem than a redesign.
+
+## 2026-11-27 — Self-review runs before "done", in four passes (revises 2026-09-17)
+
+**Decision:** Self-review's trigger moves from "before a commit or push" to "before calling
+non-trivial work done", and that work includes plans, decisions and recommendations as well as
+code. The file is organized as four passes: checks (the existing questions), counter-checks
+(confirm each claim by a different route; the input check and the mutation pass move under it),
+devil's advocate (attack the premise and argue for the rejected option), and self-critique (review
+how the work was done, against the conduct rules). Depth scales with the blast radius. A
+one-clause pointer from the spine's *verify before claiming done* makes the trigger reachable
+without loading the file at boot. The file stays on-relevance; the 2026-09-17 decision otherwise
+stands.
+
+**Why:** the operator runs exactly this four-way review by hand, across projects, before accepting
+work as done. Writing it into the steer makes it the default rather than a prompt they have to
+type. The commit-only trigger missed the work behind some of the costliest mistakes: plans and
+recommendations built on a premise nobody checked, which no diff review can catch.
+
+**Not done (operator's call):** a thin skill that points to this file, for an explicit command.
+On hold; the trigger in the steer comes first.

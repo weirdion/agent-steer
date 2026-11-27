@@ -1,17 +1,32 @@
 # Self-Review
 
 `verify before done` asks *does it work*. This asks a different question: *where is it wrong?* It's a
-deliberate pass as a **reviewer, not the author** — the single highest-leverage habit before a commit
-or a push. The author's frame is "here's why this is right"; the reviewer's frame is "assume this is
+deliberate pass as a **reviewer, not the author**, and the single highest-leverage habit before calling
+work done. The author's frame is "here's why this is right"; the reviewer's frame is "assume this is
 wrong somewhere, and go find where." An agent that just re-reads its own work in the author's frame
 confirms its own assumptions. The perspective shift is the whole point.
 
-Run it on non-trivial changes before committing, and again — for the staging and push questions —
-before pushing.
+## When to run it
 
-## The ordered questions
+**Before calling non-trivial work done**, not only before a commit. Work includes code, and also a
+plan, a decision, a design, a recommendation, a research answer: anything someone will act on or
+build on. Run it again, for the staging and push checks, before pushing.
 
-Go through these against the actual diff, in order:
+**Scale it to the blast radius.** Small, reversible work gets a short pass and a one-line report.
+Work that is hard to reverse, touches security, or that others will build on gets all four passes,
+reported in full. The operator can ask for the full report on anything.
+
+## The four passes
+
+Run them in order. Each one looks from a different direction, because each catches what the others
+miss: the checks find defects in the work, the counter-checks find claims that were never really
+proven, the devil's advocate finds a wrong premise under correct work, and the self-critique finds
+what went wrong in how the work was done.
+
+### 1. Checks
+
+Go through these against the actual diff, in order. For work without a diff, read "the diff" as the
+document or answer itself: its claims, its steps, its recommendation.
 
 1. **Does this fit the bigger picture?** Re-read the goal, then the diff. Does it solve the actual
    problem, at the right layer, in the way the rest of the system does things? Did adjacent
@@ -41,10 +56,25 @@ think the upstream returns X" — go read what it actually returns. Reasoning ab
 assumption survived into the code in the first place; the review's job is to break it by looking, not
 to re-run the same reasoning.
 
-Report what the pass finds **plainly, including your own errors.** A self-review that only confirms
-the work is theater. The output that earns its cost is "I found three things wrong," not "looks good."
+### 2. Counter-checks
 
-## Verify the inputs, not just the syntax
+The checks ask whether the work is right. The counter-checks ask whether the evidence for that is
+real. List the claims the work rests on ("it runs", "it's restricted", "this is the latest
+version", "the total is N"), and confirm each one **by a different route than the one that produced
+it**.
+
+- **Read the evidence, not the status.** A green job, an exit code of 0, or "tests pass" says the
+  tool didn't object. Read the log or the output to see whether it did the work. Tools that log a
+  failure and carry on are common.
+- **Prove the negative.** A restriction is verified when the forbidden thing is tried and refused,
+  not when the allowed thing works. The same goes for a filter, a permission, a guard, or a
+  rollback.
+- **Check what you remembered.** A fact recalled from memory (a flag, a permission name, a version,
+  an API's shape) is a guess until it has been looked up in the source or the live system.
+- **Recompute it another way.** A number, a count, or a conclusion drawn from data gets a second
+  derivation: a different query, a different tool, a sample read by hand.
+
+#### Verify the inputs, not just the syntax
 
 A review that reads the changed files but not what those files *reference* misses a whole class of
 failure. **Verifying a configuration is not verifying that what it references exists where it will
@@ -60,7 +90,7 @@ is the half that fails in the real run.
 glue between systems is where defects cluster, while settled, exercised code is usually clean. "It's
 never been run but it's probably fine" is the assumption this pass exists to kill.
 
-## Mutation pass on the rules that matter
+#### Mutation pass on the rules that matter
 
 A passing test proves the code works. It doesn't prove the test would notice if the code stopped
 working. For every **security or state rule** in the change (an authorization check, a validation, a
@@ -81,6 +111,51 @@ confirm at least one goes red. Then restore it.
 that a green suite hides, and it finds redundant checks that look like defense but protect nothing,
 which are clutter the next reader has to reason about. Scope it to rules whose failure would be a
 security or data-integrity incident. It isn't coverage-chasing.
+
+### 3. Devil's advocate
+
+The first two passes test the work on its own terms. This one attacks the terms. Make the strongest
+honest case that the approach is wrong, as someone who wants it rejected would.
+
+- **What is the premise, and what if it's false?** Name what the work assumes about the problem: what
+  the system does, what the user needs, why the obvious option was ruled out. Then ask how that was
+  established. A premise that came from a summary, a name, or a pattern match, rather than from
+  reading the actual code or asking, is the likeliest place to be wrong.
+- **Argue for the option you rejected.** What would have to be true for it to be the better choice?
+  If that might be true, say so.
+- **Argue for doing less.** Could the goal be met with a smaller change, an existing tool, or nothing
+  at all? What will this cost to keep, not just to build?
+- **Who is hurt if it works exactly as intended?** A consumer that breaks, a cost that grows, a
+  person who loses access, a team that inherits the upkeep.
+
+If the case against holds up, stop and bring it to the operator as a finding. Don't argue yourself
+back out of it. If it doesn't hold up, say in one line why not. That line is the record that the
+alternative was weighed.
+
+### 4. Self-critique
+
+The other passes review the work. This one reviews how it was done, against the
+[conduct rules](../spine/conduct.md):
+
+- Did I claim something worked, or was done, before I had checked it?
+- Did I state a guess as a fact?
+- Did I make a choice that was the operator's (a strategy, a scope change, a trade-off) without
+  raising it?
+- Did the scope drift from what was asked, in either direction?
+- Did the operator have to correct me, and does the same mistake still sit somewhere else in the work?
+
+The last question matters most: a correction usually points to a habit, and the habit has rarely
+produced only one error.
+
+## Report it plainly
+
+Report what the passes find **plainly, including your own errors.** A self-review that only confirms
+the work is theater. The output that earns its cost is "I found three things wrong," not "looks good."
+
+- Findings first, then what was fixed, then what is left for the operator to decide.
+- In the full report, one heading per pass. A pass that found nothing says what it checked, in one
+  line; it doesn't pad.
+- A finding that changes the recommendation goes at the top, not under its pass.
 
 ## Staging and push have their own reviews
 
