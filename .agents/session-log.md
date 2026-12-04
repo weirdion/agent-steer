@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-03 (later) — `local/` on first need
+
+At the operator's correction: `local/` is created the first time a project has something to keep
+uncommitted, not at adoption. Both adoption guides drop the line; the steer drops its own
+`.gitignore`. The decision carries a same-day revision.
+
 ## 2026-12-03 — Security threat review and the `local/` layer
 
 From the operator's draft (a raw patch), reworked with them: the security threat review is a

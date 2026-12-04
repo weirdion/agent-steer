@@ -133,7 +133,7 @@ Two checks are specific to this review:
 
 ## Output
 
-The outputs list a system's weaknesses, so they are never committed. Write them to `<agent directory>/local/security-threat-review/` (the gitignored home for uncommitted material, see [knowledge-layers.md](knowledge-layers.md#local-never-committed)), or to another folder the operator names. Before writing, confirm the folder is ignored: `git check-ignore` must name it. If it isn't, stop and say so. Don't write the report somewhere it could be committed by accident.
+The outputs list a system's weaknesses, so they are never committed. Write them to `<agent directory>/local/security-threat-review/` (the gitignored home for uncommitted material, see [knowledge-layers.md](knowledge-layers.md#local-never-committed)), or to another folder the operator names. Before writing, confirm the folder is ignored: `git check-ignore` must name it. If it isn't, this is probably the folder's first use: ask the operator to add the ignore line, and write nothing until they have. Don't write the report somewhere it could be committed by accident.
 
 Each run writes two files. The HTML is for people; the JSON is for the next run and for any import into a tracker.
 

@@ -107,6 +107,11 @@ rule: a predictable path lets agents, skills and ignore rules agree, and lets th
 Two users already exist (a portfolio repo's device-local folder for leak-sensitive material, and
 the threat review), which meets the bar for a structural rule.
 
+**Revised 2026-12-03, same day:** `local/` is created on first need, not at adoption. The
+operator pointed out that most projects never have anything uncommitted to keep, and adding the
+folder everywhere is the empty ceremony the adoption guides warn against. The fixed name stands;
+the adoption guides no longer add it, and the steer drops its own `.gitignore` until it needs one.
+
 **Rejected:** a `.gitignore` inside `local/` containing `*`. It needs no root edit, but it is
 invisible in review and is lost if the folder is deleted; the root line is the one people see.
 
