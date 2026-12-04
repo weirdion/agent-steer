@@ -14,6 +14,7 @@ These are **purposes, not mandatory folders.** Each names a *job* a project's kn
 | **Live state** | What just happened, what's in flight, the next step | Volatile; the top is the current handoff | a session log, newest first |
 | **Needs-verification** | Shipped/designed things awaiting hands-on confirmation the agent can't perform | Volatile; cleared as items are verified | a checklist — needed only where the agent can't run the thing |
 | **Memory** | Behavior-shaping lessons and operator preferences *not documented elsewhere* | Durable; corrected when contradicted | a git-tracked memory dir — see [memory-discipline.md](memory-discipline.md) |
+| **Local** | Material an agent needs on this device that must never be committed: security findings, live-state snapshots, raw logs, scratch | Disposable; device-local, gone on a fresh clone | `<agent dir>/local/`, gitignored — **the one fixed name**, see [below](#local-never-committed) |
 
 Two of these — decisions and backlog — are the ones agents most often skip, and skipping them is expensive: a settled decision gets re-debated, a parked idea gets re-scoped from cold. Read them before starting new work.
 
@@ -30,6 +31,17 @@ The steer deliberately does **not** enumerate every possible knowledge type — 
 Do not create an empty layer just because the steer names it, and do not force an existing knowledge type into a steer purpose it doesn't fit. If the same unnamed type recurs across several projects, *that's* the signal it may be a genuine invariant worth promoting into the steer — earned from evidence, not guessed (see [memory-discipline.md](memory-discipline.md) on promotion).
 
 *Why:* the purposes are stable; the physical layout is not. An agent that creates six named folders to match the table produces empty ceremony in a project that needed three; an agent that forces a contract ledger to *be* the decisions log loses what made it useful. Recognize the job, find where it's done, keep it there.
+
+## Local: never committed
+
+Every other purpose is a job the project may satisfy however it likes. **Local is the exception: it has a fixed home, `<agent dir>/local/`** (for example `.agents/local/`), listed in the repository's root `.gitignore`. It holds what an agent needs to keep on this device but that must never reach the repository: anything that would grant access, expose a person or a weakness, or give away value if the repository leaked. Typical contents are security review output, snapshots of live state (CI results, alert lists), raw logs and working notes. Organize it in subfolders by purpose, for example `local/security-threat-review/`; nothing else about its layout is prescribed.
+
+- **Prove it's ignored before writing.** Run `git check-ignore <path>` and confirm it names the path. If it doesn't, add the `.gitignore` line first, as its own change.
+- **It is not a secret store.** It is plain files on disk, picked up by backups and readable by any local tool. Secret values still belong in a secret store, and anything written here is redacted the way it would be anywhere else.
+- **It is not shared or durable.** Another machine or a fresh clone starts without it. Anything another session, device or person needs goes to a real layer, or to the issue tracker with restricted visibility.
+- **Judgments graduate; raw material stays.** A conclusion drawn from what's in `local/` ("the review found two High findings in the auth path; fixes tracked") goes into live state or decisions, written so it's safe to commit. The details it came from stay in `local/`.
+
+*Why a fixed name:* this is a safety rule, not a layout preference. A predictable path lets every agent, skill and ignore rule agree on where uncommitted material goes, and lets an agent check the rule mechanically. When each project picks its own place, sensitive output lands wherever the tool defaulted to, one `git add .` away from a commit.
 
 ## The update trigger — the rule that keeps layers clean
 

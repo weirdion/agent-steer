@@ -92,3 +92,46 @@ path that doesn't exist.
 **Rejected:** linking skills from dotfiles. It works only where dotfiles is installed, and it
 needs a line for every tool's skills folder.
 
+
+## 2026-12-03 — A fixed, gitignored `local/` for what must never be committed
+
+**Decision:** Knowledge layers gain a seventh purpose, **Local**, and unlike the others it has a
+fixed home: `<agent dir>/local/`, listed in the root `.gitignore`. It holds material an agent keeps
+on its device but must never commit: security findings, live-state snapshots, raw logs, scratch.
+An agent proves the path is ignored (`git check-ignore`) before writing to it. Only judgments safe
+to commit leave it. Both adoption guides add the ignore line; the steer's own `.gitignore` has it.
+
+**Why:** the operator raised it while shaping the security threat review, whose output lists a
+system's weaknesses. Every other purpose is left to the project's layout, but this one is a safety
+rule: a predictable path lets agents, skills and ignore rules agree, and lets the rule be checked.
+Two users already exist (a portfolio repo's device-local folder for leak-sensitive material, and
+the threat review), which meets the bar for a structural rule.
+
+**Rejected:** a `.gitignore` inside `local/` containing `*`. It needs no root edit, but it is
+invisible in review and is lost if the folder is deleted; the root line is the one people see.
+
+## 2026-12-03 — Security threat review: a periodic full scan, separate from self-review
+
+**Decision:** The steer gains `ways-of-working/security-threat-review.md` and a pointer skill,
+`security-threat-review`, from the operator's draft. It is a periodic full scan (before first
+production, on an architecture change, on a slow schedule, or when asked), not a per-change check;
+`self-review.md` stays the per-task review and points to it. Its self-check step runs
+self-review's four passes instead of restating them. Output is an HTML report and `findings.json`
+(JSON, not CSV: list-valued fields, multi-line text, and the next run reads it back) in
+`<agent dir>/local/security-threat-review/`. Stable finding IDs carry across runs on that device.
+
+**Why:** running a full threat model on every change costs far more than it finds. A default
+output folder at the repository root sat one `git add .` away from committing a list of
+weaknesses. The draft's file name was renamed to match the skill, because Claude Code ships a
+built-in `/security-review` that reviews a branch's changes.
+
+## 2026-12-03 — Skills name steer files from the agent-steer root (revises 2026-11-27)
+
+**Decision:** A skill names the file it points to as `agent-steer/<path from the root>`, and the
+agent finds the clone the way it does at boot. Skills no longer resolve their own real path and
+walk `../../` from it.
+
+**Why:** the operator asked for the simple form. The `../../` walk broke if a skill moved or
+nested deeper, and a copied skill had no steer above it at all. The 2026-11-27 rule tried to
+make that walk reliable; now there is nothing left to resolve. Every agent already knows where
+its steer clone is, because boot reads it first.

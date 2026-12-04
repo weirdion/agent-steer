@@ -14,10 +14,11 @@
 | Topic | When to load |
 |---|---|
 | [ways-of-working/boot-contract.md](ways-of-working/boot-contract.md) | Starting a session in a project, or setting up a project's read-first sequence. |
-| [ways-of-working/knowledge-layers.md](ways-of-working/knowledge-layers.md) | Deciding where a piece of knowledge belongs (durable context vs live state vs decision vs deferred work vs memory), or updating any of them. |
+| [ways-of-working/knowledge-layers.md](ways-of-working/knowledge-layers.md) | Deciding where a piece of knowledge belongs (durable context vs live state vs decision vs deferred work vs memory), or updating any of them. Also before writing anything that must not be committed: it goes in the gitignored `<agent dir>/local/`. |
 | [ways-of-working/workflow.md](ways-of-working/workflow.md) | Taking on a non-trivial task: how to move from intent to shipped, and how to size and commit the work. |
 | [ways-of-working/verification.md](ways-of-working/verification.md) | Claiming something works; tracking what still needs hands-on confirmation the agent can't perform. |
 | [ways-of-working/self-review.md](ways-of-working/self-review.md) | Before calling non-trivial work done (code, a plan, a decision, a recommendation), and before committing or pushing: four reviewer-perspective passes (checks, counter-checks, devil's advocate, self-critique) scaled to the blast radius, the mutation pass on security and state rules, and the staging/push/CI checks that live outside the diff. |
+| [ways-of-working/security-threat-review.md](ways-of-working/security-threat-review.md) | A periodic full scan of a system's security threats, not a per-change check: before first production, on an architecture change, or when asked. A system model built from the code, threats derived per trust boundary with STRIDE, axes as a coverage check, evidence-verified findings with severity, fix and negative test. Writes an HTML report and `findings.json` to the gitignored `local/`; re-runs update findings by stable ID. |
 | [ways-of-working/memory-discipline.md](ways-of-working/memory-discipline.md) | Writing a memory, or deciding whether a learning is about this project or about the operator (and belongs in the steer's preferences instead). |
 
 ## Preferences — load on relevance
@@ -49,6 +50,7 @@ This is the only boot step that writes outside the project.
 | Skill | Points to |
 |---|---|
 | [skills/full-review](skills/full-review/SKILL.md) | [ways-of-working/self-review.md](ways-of-working/self-review.md): all four passes, reported in full. Same as the operator saying "full review". |
+| [skills/security-threat-review](skills/security-threat-review/SKILL.md) | [ways-of-working/security-threat-review.md](ways-of-working/security-threat-review.md): the full review on the target given. Same as the operator asking for a security threat review. |
 
 ## Reference
 

@@ -16,7 +16,7 @@ Stand up a project agent directory that: points at the steer, captures what *thi
 
 3. **Sketch the architecture, lightly.** Even a few lines: the shape, the major pieces, the structural decisions already made. Expand as the structure firms up. Don't over-specify a design that hasn't been built.
 
-4. **Create the durable-vs-live scaffold.** A context index (even with one or two topics), a decisions log (seed it with the founding choices and *why* — stack, structure, anything already settled), a backlog (for scoped-but-unbuilt work), and a live-state log (for the session handoff). These can start nearly empty; what matters is that the homes exist so knowledge lands in the right layer from day one. See [../ways-of-working/knowledge-layers.md](../ways-of-working/knowledge-layers.md).
+4. **Create the durable-vs-live scaffold.** A context index (even with one or two topics), a decisions log (seed it with the founding choices and *why* — stack, structure, anything already settled), a backlog (for scoped-but-unbuilt work), and a live-state log (for the session handoff). These can start nearly empty; what matters is that the homes exist so knowledge lands in the right layer from day one. Add `<agent dir>/local/` to the root `.gitignore` as well, so uncommitted material has a safe home before it is first needed (see [knowledge-layers.md](../ways-of-working/knowledge-layers.md#local-never-committed)). See [../ways-of-working/knowledge-layers.md](../ways-of-working/knowledge-layers.md).
 
 5. **Add project-specific homes only as needed.** A needs-verification checklist if the agent won't be able to run the thing. A memory dir when the first behavior-shaping lesson appears — not before. Don't create empty ceremony.
 

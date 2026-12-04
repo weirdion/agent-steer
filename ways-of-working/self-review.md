@@ -20,6 +20,10 @@ reported in full.
 whatever the size of the work. The `full-review` skill in this steer's `skills/` is the same
 request as a command, for tools that support skills.
 
+This review runs on every piece of work, and its security check covers the change in front of you.
+A periodic scan of a whole system's threats is a different job, run far less often: see
+[security-threat-review.md](security-threat-review.md).
+
 ## The four passes
 
 Run them in order. Each one looks from a different direction, because each catches what the others

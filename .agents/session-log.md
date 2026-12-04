@@ -4,6 +4,20 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-03 — Security threat review and the `local/` layer
+
+From the operator's draft (a raw patch), reworked with them: the security threat review is a
+periodic full scan, its outputs go to the new gitignored `<agent dir>/local/`, it writes HTML plus
+`findings.json`, its self-check points to `self-review.md`, and it is renamed to match its skill.
+`knowledge-layers.md` gains the Local purpose with a fixed home; both adoption guides add the
+ignore line; the INDEX hooks and `self-review.md` point to the new file. Both skills now name
+their file as `agent-steer/<path>` instead of walking `../../` from their real path. Three
+decisions logged. The review's method (STRIDE, axes) is kept as drafted: the operator weighed
+an attacker-goals step and a money and abuse impact class, and judged them vaguer and more
+confining than the draft.
+**Not yet verified:** the skill hasn't been linked and run on a real target. The first real run
+confirms the `check-ignore` step and the JSON's round trip on a re-run.
+
 ## 2026-11-27 (later) — `skills/full-review`, installed on boot
 
 At the operator's request, the steer gains `skills/` (Agent Skills format), starting with
