@@ -4,6 +4,14 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Skills where links fail
+
+The INDEX skill step now covers tools that don't follow links: point the tool's configuration at
+the clone's files by path, or say so, and never copy. Kiro is the case, per open issues on
+symlinked hooks, steering and skills. Decision logged.
+**Not yet verified:** on the first Kiro boot, test whether a custom agent's `resources` path loads
+a steer skill. If it doesn't, Kiro runs without steer skills until links work.
+
 ## 2026-12-11 (later) — Hard checks for rules that must never break
 
 From the whole-repo review (finding 10) and the research. `boot-contract.md` says that a rule

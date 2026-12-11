@@ -48,7 +48,11 @@ personal skills. Each one points to a file in this steer; the content stays ther
 **On boot**, if this tool supports personal (user-level) skills, check that each skill below is
 installed in the tool's personal skills folder as a **link** into this clone. If it's missing, or
 is a copy or a link to somewhere else, ask the operator once to link it, then link it. Never copy
-it: a copy stops tracking the steer. If the tool can't follow links, say so instead of copying.
+it: a copy stops tracking the steer. If the tool can't follow links but its configuration can load
+a file from a path (for example an agent definition that lists resources), point it at this
+clone's files instead. If neither works, say so instead of copying. A tool's entrypoint, such as a
+steering file, can be a small real file that points to the steer: only the content must not be
+copied.
 If the operator declines, note that in the tool's device memory so later boots don't ask again.
 This is the only boot step that writes outside the project.
 

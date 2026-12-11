@@ -297,3 +297,21 @@ operator. No recorded case in the operator's projects yet.
 
 **Rejected:** a fixed folder layout for the shared layer (structure is proposed per project), and
 a named tracker or messaging tool (a project choice, and tools change).
+
+## 2026-12-11 — Skills in tools that don't follow links
+
+**Decision:** When a tool cannot follow a link to a steer skill, the agent points the tool's
+configuration at the clone's files by path, if the tool can load files that way. Otherwise it says
+so and does not copy. A tool's entrypoint can be a small real file that points to the steer.
+
+**Why:** research found open issues (as of 2026-12) where Kiro silently skips symlinked hooks,
+steering files and, by report, skills. The skill-install step already said to stop when links
+fail, which would leave Kiro with no steer skills. Kiro's custom agents list files to load as
+`resources`, which may reach the clone's skills without a link.
+
+**Evidence:** the Kiro issues are open on GitHub. Whether a `resources` path loads a skill is
+unverified, and the first Kiro boot confirms it. Fallback, the operator's call: no steer skills in
+Kiro until links work.
+
+**Rejected:** a copy with a drift check. It reverses "never copy", and a check that is not run
+lets the copy drift anyway.
