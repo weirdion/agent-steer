@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 — Log repairs
+
+`decisions.md`: the 2026-07-20 heading was lost when the 2026-09-17 entry was inserted above it,
+so that decision read as part of 2026-09-17. Heading restored and entries back in date order; no
+decision text changed. Stale entries below are marked superseded.
+
 ## 2026-12-03 (later) — `local/` on first need
 
 At the operator's correction: `local/` is created the first time a project has something to keep
@@ -23,6 +29,8 @@ an attacker-goals step and a money and abuse impact class, and judged them vague
 confining than the draft.
 **Not yet verified:** the skill hasn't been linked and run on a real target. The first real run
 confirms the `check-ignore` step and the JSON's round trip on a re-run.
+*Partly superseded 2026-12-11:* linked into Claude Code's personal skills folder on 2026-12-07.
+The run on a real target is still unconfirmed.
 
 ## 2026-11-27 (later) — `skills/full-review`, installed on boot
 
@@ -32,6 +40,8 @@ personal skills folder, asking the operator once. Verified in Claude Code: linke
 `~/.claude/skills`, discovered without a restart, and the real-path step is needed (text-based
 path resolution through the link points to a path that doesn't exist). Kiro and VS Code Copilot
 get confirmed on their first boot. The decision is logged.
+*Superseded 2026-12-03:* the real-path step is gone. Skills now name their file as
+`agent-steer/<path>` (see `decisions.md`, 2026-12-03).
 
 ## 2026-11-27 — Self-review: four passes, run before "done"
 
@@ -40,6 +50,7 @@ advocate, self-critique) is now the shape of `self-review.md`. Its trigger is "b
 non-trivial work done", not just before a commit. The spine's *verify before claiming done* now
 points to it, and the INDEX hook and `workflow.md` cross-link match. The decision is logged
 (revises 2026-09-17). The pointer skill is on hold.
+*Superseded 2026-11-27 (later):* the pointer skill shipped as `skills/full-review`.
 
 ## 2026-11-01 — Mutation pass and dependency age promoted
 
@@ -94,6 +105,7 @@ a second project too), which is the steer's own promotion signal — earned, not
 **Branch state:** all of the above is on branch `steer-boot-gate-and-self-context` (3 commits ahead:
 `d7d4a25` redaction, `e742092` self-review, `02b2635` sharpenings), pushed to both remotes,
 **not merged**. Next step is an MR to land it — that's when the promotions go live for adopting projects.
+*Superseded 2026-10-11:* merged to `main` in `9a0f659`.
 
 ## 2026-07-20 — Boot-cost finding resolved; INDEX gated; self-referential `.agents/` added
 
