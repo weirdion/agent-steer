@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Self-review: fixes are new work
+
+First of four gaps found in a colleague's skill pack, written in the steer's own words.
+`self-review.md` now says that fixes from a review get a pass of their own, repeated until a pass
+on the current state is clean. The report says which state it covered.
+
 ## 2026-12-11 (later) — Plain technical English
 
 At the operator's request, after a look at a colleague's skill pack: `ways-of-working/writing.md`

@@ -16,6 +16,12 @@ build on. Run it again, for the staging and push checks, before pushing.
 Work that is hard to reverse, touches security, or that others will build on gets all four passes,
 reported in full.
 
+**Fixes are new work.** A fix that a review caused has not been reviewed itself. Before you call
+the work clean, or push it, run the passes again on what changed since the review. Scale this
+pass to the fixes, but always run it. A one-line edit to a doc can carry a false claim, and the
+fix for one finding can break something that the first pass had cleared. Repeat until a pass on
+the current state finds nothing to fix.
+
 **"Full review"** from the operator means all four passes at full depth, reported in full,
 whatever the size of the work. The `full-review` skill in this steer's `skills/` is the same
 request as a command, for tools that support skills.
@@ -165,6 +171,8 @@ the work is theater. The output that earns its cost is "I found three things wro
 - In the full report, one heading per pass. A pass that found nothing says what it checked, in one
   line; it doesn't pad.
 - A finding that changes the recommendation goes at the top, not under its pass.
+- Say which state the review covered, such as the commit. Call the work clean only when the last
+  pass ran on the state that you hand over.
 
 ## Staging and push have their own reviews
 
