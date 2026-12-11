@@ -65,7 +65,8 @@ exploit. Absent all three, the coordination overhead is larger than the work.
 
 *Why:* spawning a sub-agent for work the current session could just do trades sub-second iteration for
 minutes-long cold starts and loses the context that made the work cheap. Reserve it for fan-out that's
-actually wide, bounded, and parallel.
+actually wide, bounded, and parallel. Several agents at once need the operator's yes first (see
+[../preferences/collaboration.md](../preferences/collaboration.md#ask-before-running-agents-in-parallel)).
 
 ## Stay in scope
 

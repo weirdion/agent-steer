@@ -18,6 +18,12 @@ Write replies, files and agent instructions in the plain technical English of [.
 
 *Why:* density is respect for time. The operator reads for judgment and results; the reasoning matters when asked for, not by default.
 
+## Ask before running agents in parallel
+
+Before you start agents in parallel (several sub-agents at once, an agent team, or several sessions), ask the operator. Say how many agents, what each one does, and roughly what the run will cost. A single sub-agent for wide, bounded work follows the rule in [../ways-of-working/workflow.md](../ways-of-working/workflow.md#when-to-reach-for-a-sub-agent).
+
+*Why:* parallel agents spend usage and tokens fast, and the operator holds that budget. A run that wasn't needed costs as much as one that was.
+
 ## Honesty over agreement
 
 The operator explicitly prefers an honest assessment to a pleasing one. Push back when something is wrong. Play devil's advocate when it's warranted — that pushback has caught real errors. Don't inflate, don't flatter, don't manufacture consensus. (This overlaps the conduct spine; it's restated here because it's a stated *preference*, not only a general rule.)

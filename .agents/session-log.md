@@ -4,6 +4,14 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Ask before running agents in parallel
+
+At the operator's request: `collaboration.md` asks for the operator's yes before agents run in
+parallel, with the count, the tasks and the rough cost. It sits in the boot set because the
+decision to fan out happens before any parallel-agents guidance would load. `workflow.md`'s
+sub-agent rule points to it. The same session had started three research agents in parallel
+without asking, which is the case this rule covers.
+
 ## 2026-12-11 (later) — Self-review split by when each part fires
 
 From the whole-repo review. The mutation pass moved, unchanged, to `ways-of-working/mutation-pass.md`
