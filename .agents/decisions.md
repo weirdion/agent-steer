@@ -142,3 +142,31 @@ walk `../../` from it.
 nested deeper, and a copied skill had no steer above it at all. The 2026-11-27 rule tried to
 make that walk reliable; now there is nothing left to resolve. Every agent already knows where
 its steer clone is, because boot reads it first.
+
+## 2026-12-11 — Find a lesson's cause before recording it
+
+**Decision:** `memory-discipline.md` gains a step before the project-or-operator test: name what
+caused a mistake (a slip, missing project knowledge, an operator preference, miscalibrated
+guidance, or a one-time call), and record only what that cause calls for, which is often nothing.
+A rule that is earned is amended into an existing one where one covers the area, and tested
+against a counter-example first, with its limit written in. A memory that misfires is narrowed or
+deleted, not only one that is contradicted. A thin skill, `record-lesson`, points to it, and the
+self-review's self-critique and the INDEX hook link to it. A periodic memory audit is deferred to
+`backlog.md`.
+
+**Why:** the operator raised it: lessons pile up as rules, nothing weighs a rule against the cases
+it later misfires on, and agents follow a rule's wording rather than its reason. Pruning only on
+contradiction left over-broad rules standing. The steer already holds its own promotions to this
+bar (2026-09-17: promotion is subtractive; the defect-clustering heuristic was left out as one
+codebase's observation); this applies the same test to every lesson. No misfiring memory is on
+record yet, so the section stays short and the audit waits for evidence.
+
+**Why a skill:** tools write memories and rules through their own flow, which doesn't read the
+INDEX, so the hook alone is passive. Claude Code and Kiro both load a skill when its description
+matches the task, which makes it the one trigger that works in both. Tool-level hooks (a Claude
+Code `PreToolUse` reminder on memory writes; a Kiro hook or file-matched steering on rule edits)
+are left optional, for a tool where the skill proves skimmed.
+
+**Rejected:** a separate "lessons" file or a restructure of `memory-discipline.md`. The
+2026-09-17 decision turned down restructuring a layer split that works, and two of the five
+causes route through rules the file already has.

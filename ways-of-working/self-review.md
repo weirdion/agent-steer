@@ -153,7 +153,8 @@ The other passes review the work. This one reviews how it was done, against the
 - Did the operator have to correct me, and does the same mistake still sit somewhere else in the work?
 
 The last question matters most: a correction usually points to a habit, and the habit has rarely
-produced only one error.
+produced only one error. If it calls for recording a lesson, find its cause first: see
+[memory-discipline.md](memory-discipline.md#before-recording-a-lesson-find-its-cause).
 
 ## Report it plainly
 

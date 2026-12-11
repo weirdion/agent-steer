@@ -4,6 +4,18 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Find a lesson's cause before recording it
+
+From the operator's idea, checked against the decisions and layers, drafted and approved:
+`memory-discipline.md` gains "Before recording a lesson, find its cause" (five causes, amend
+before adding, counter-example first) ahead of the project-or-operator test. A misfiring memory
+now counts as stale; the format asks for where a rule stops applying. The duplicate "wrong memory"
+paragraph under *Redaction* merged into the format bullet. New pointer skill `record-lesson`;
+the INDEX hook and self-review's self-critique link to the section. Periodic audit deferred to
+`backlog.md`. Decision logged.
+**Not yet verified:** the skill is linked into Claude Code's personal skills folder, not yet
+into Kiro. Whether it fires on its own before a memory write is unconfirmed in both.
+
 ## 2026-12-11 — Log repairs
 
 `decisions.md`: the 2026-07-20 heading was lost when the 2026-09-17 entry was inserted above it,
