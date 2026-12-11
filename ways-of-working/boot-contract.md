@@ -8,7 +8,7 @@ This is the *reading intent* a project's own boot sequence inherits from the ste
 
 Read before doing, not after. The intent is a progression from *what/why* → *how* → *now*:
 
-- **The steer** — this repo. Load the spine; pull ways-of-working and preferences on relevance.
+- **The steer** — this repo. Load the spine and the preferences. Pull ways-of-working on relevance.
 - **What the project is and why** — its vision/purpose. What it's for, what it deliberately isn't (yet).
 - **How it's built** — its architecture and the structural decisions that shape everything else.
 - **The rules that are load-bearing here** — the project's own conventions, especially the ones marked as overrides or local scars. Rules, not suggestions; they exist because something drifted without them.

@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Boot set made honest; hooks trimmed
+
+From a whole-repo review. `preferences/collaboration.md` now loads at boot with the spine, as it
+already did in practice. INDEX hooks hold only the trigger. Boot is 3,336 words, down from 3,568.
+The README's layer count is corrected. Decision logged.
+
 ## 2026-12-11 (later) — A consistency check for the INDEX
 
 Fourth gap. `scripts/check-index.sh` fails when a guidance file or a skill has no INDEX row, an

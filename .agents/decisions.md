@@ -210,3 +210,19 @@ for projects, so the rule that skills are pointers does not apply. It lives at t
 
 **Rejected:** a CI job or a commit hook. The steer has no CI, and a hook would have to be set up
 on each clone. Add one if the check is skipped in practice.
+
+## 2026-12-11 — Preferences load at boot; INDEX hooks hold only the trigger
+
+**Decision:** The boot set is the INDEX, the spine and `preferences/collaboration.md`. Each INDEX
+hook names when to load a file, not what the file says. The README, the boot contract and the
+new-project guide say the same.
+
+**Why:** the preferences hook was "any interaction", so the file loaded on every session while the
+boot rule said that it did not. The 2026-07-20 measurement left it out, and the reply rules for
+plain technical English depended on an agent reading the hook loosely. Hooks had grown into
+summaries (up to 66 words), which cost every boot and blurred the trigger that the gate matches
+on. Boot is now 3,336 words, against 3,568 read in practice before the change. The 2026-07-20
+decision stands: the spine is unchanged, and the gate is unchanged for the other layers.
+
+**Rejected:** moving the reply rules into the spine. They are the operator's taste, not fixed
+behavior, so they stay in preferences.

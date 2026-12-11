@@ -6,20 +6,20 @@ This repository is how a project's agent learns *how work is done here* and *how
 
 ## What this is (and isn't)
 
-- **It is** a small, indexed set of durable guidance in three layers: universal engineering + conduct principles, ways of working, and collaboration preferences.
+- **It is** a small, indexed set of durable guidance in four layers: universal engineering + conduct principles, ways of working, collaboration preferences, and skills that point into them.
 - **It is not** a template to copy, a set of files to symlink, or a per-project ruleset. Nothing here is duplicated into a project. A project *points at* this repo and reads it.
 - **It is not** project-specific. Nothing here names a repo, a stack, a machine, a path, or a person. Project-specific rules are *earned by that project* and live in that project's own agent directory (whatever it's called — the steer blesses no specific name). See [Steer defines, project overrides](#steer-defines-project-overrides).
 
-## The three layers
+## The layers
 
 | Layer | Changes | Loaded | Directory |
 |---|---|---|---|
 | **Spine** | Rarely | Always | [`spine/`](spine/) — universal engineering principles + agent conduct |
 | **Ways of working** | As the practice gains scars | On relevance | [`ways-of-working/`](ways-of-working/) — how a project is structured, boot contract, knowledge layers, workflow, verification, memory |
-| **Preferences** | As the operator's taste is learned | On relevance | [`preferences/`](preferences/) — how the operator likes to collaborate |
+| **Preferences** | As the operator's taste is learned | Always | [`preferences/`](preferences/) — how the operator likes to collaborate |
 | **Skills** | When a practice earns a command | Linked once per tool, invoked on demand | [`skills/`](skills/) — thin `SKILL.md` pointers into the layers above; no content of their own |
 
-Read [`INDEX.md`](INDEX.md) first. It is one line per topic with a *when-this-applies* hook, so an agent loads the spine always and pulls the deeper layers only when they're relevant — instead of ingesting the whole repo and forgetting half of it by mid-session.
+Read [`INDEX.md`](INDEX.md) first. It is one line per topic with a *when-this-applies* hook, so an agent loads the spine and the preferences always, and pulls the deeper layers only when they're relevant, instead of ingesting the whole repo and forgetting half of it by mid-session.
 
 ## How a project adopts this
 
@@ -27,8 +27,8 @@ A project opts in by naming this repo in its own boot sequence. Adoption is expl
 
 ```
 # in a project's .agents/prompt.md, at the top of "Read first":
-0. STEER — read <path-to>/agent-steer/INDEX.md, load the spine,
-   pull ways-of-working / preferences on relevance. Then read the
+0. STEER — read <path-to>/agent-steer/INDEX.md, load the spine and preferences,
+   pull ways-of-working on relevance. Then read the
    local files below, which state only what diverges from the steer.
 ```
 

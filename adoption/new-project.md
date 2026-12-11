@@ -10,7 +10,7 @@ Stand up a project agent directory that: points at the steer, captures what *thi
 
 0. **Propose the arrangement.** Before creating anything, look at the project's shape and propose the structure — what the agent directory is called, whether one context is enough or the work splits by purpose, where agent-facing docs live, which coding tools need a thin entrypoint (see [../ways-of-working/boot-contract.md](../ways-of-working/boot-contract.md) for the criteria). For a fresh, single-purpose project this is usually trivial — one agent directory — but say what you're doing and get the operator's yes before laying down structure. Structure is proposed, not imposed.
 
-1. **Add the steer pointer.** The first item in the project's read-first sequence points at the steer's `INDEX.md`: load the spine, pull ways-of-working and preferences on relevance, then read the local files (which state only divergence). See [override-convention.md](override-convention.md).
+1. **Add the steer pointer.** The first item in the project's read-first sequence points at the steer's `INDEX.md`: load the spine and the preferences, pull ways-of-working on relevance, then read the local files (which state only divergence). See [override-convention.md](override-convention.md).
 
 2. **Write the "what and why."** A short vision/purpose: what this project is for, what it deliberately isn't (yet), what problem it solves. This is the one thing the steer can't supply — it's the project's identity.
 
