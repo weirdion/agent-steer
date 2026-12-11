@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Align before you build
+
+Third gap. `workflow.md` gains "Align before you build": for large or unclear work, ask in rounds
+of the questions that can be asked now, each with a recommended answer. The agent finds facts
+itself, and the operator makes the decisions. Small or clear work keeps the conduct default.
+
 ## 2026-12-11 (later) — No conversation residue in committed text
 
 Second gap. The changelog rule in `workflow.md` (Commits) was widened, not joined by a new rule.

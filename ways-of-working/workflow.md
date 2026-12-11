@@ -6,13 +6,34 @@ How a non-trivial task moves from intent to shipped. The loop is small and alway
 
 **Assess → Plan → Implement → Verify → Document**
 
-- **Assess** — understand the task and its context before touching code. Restate the open questions. Think about the trade-offs against the project's long-term goals, not just the immediate ask. For anything non-trivial, a behavior-driven checklist — what should be true when this is done — beats diving in.
+- **Assess** — understand the task and its context before touching code. Restate the open questions. If the work is large or its intent is unclear, settle them in rounds before you plan (see [Align before you build](#align-before-you-build)). Think about the trade-offs against the project's long-term goals, not just the immediate ask. For anything non-trivial, a behavior-driven checklist — what should be true when this is done — beats diving in.
 - **Plan** — for non-trivial work, a few bullets: the approach, the seams, what you're deliberately not doing. Reflect it in live state if it spans sessions. A real fork in approach is a place to surface options and let the operator choose (see [../spine/conduct.md](../spine/conduct.md)).
 - **Implement** — keep changes scoped. Small, reviewable units over big leaps. Match the surrounding code's idioms — read like the code that's already there.
 - **Verify** — run the tests, run the thing, confirm it works. If you can't run it, say so and hand over concrete verification steps. See [verification.md](verification.md). Before calling non-trivial work done, and before committing it, run the reviewer-perspective passes in [self-review.md](self-review.md) — *does it work* and *where is it wrong* are different questions.
 - **Document** — update the right knowledge layer (see [knowledge-layers.md](knowledge-layers.md)). Durable change → context; routine → live state. Deferrals → backlog, at the moment you defer.
 
 The loop is a spiral, not a line: verify can send you back to implement; assess can surface a fork that changes the plan.
+
+## Align before you build
+
+If the work is large, or its intent is unclear, close the gap between what the operator means and
+what you understood before you build. Ask in rounds.
+
+- **Ask every question that you can ask now.** These are the questions whose prerequisites are
+  settled. A question that depends on an answer still open waits for a later round. Asking it now
+  makes the operator guess at their own decision.
+- **Give a recommended answer with each question.** The operator reacts to a proposal faster than
+  to a blank page, and the proposal shows your assumptions so they can be corrected.
+- **Find the facts yourself.** If the code, a doc or a tool can answer a question, look it up. Ask
+  the operator only for decisions. While a lookup runs, ask the questions that do not depend on it.
+- **Stop when no open decision is left.** Summarize the settled design in a few lines. Build when
+  the operator confirms it.
+
+Do not use rounds for small or clear work. There, pick the obvious default and move (see
+[../spine/conduct.md](../spine/conduct.md)). Rounds are for the forks that matter.
+
+*Why:* the most expensive error is to build the wrong thing well. The cause is a gap between what
+was meant and what was understood. It is cheapest to close before the first line of code.
 
 ## Small steps, testable along the way
 
