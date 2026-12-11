@@ -4,6 +4,14 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Parallel agents
+
+From the operator's request and external research on Claude Code, Kiro, AWS AI-DLC and community
+tools. `ways-of-working/parallel-agents.md` covers one agent first, shared and per-agent layers,
+write ownership, claims, channels and safety. Pointers from the INDEX and `boot-contract.md`. The
+redaction rule now allows pointers between the repositories of one system. Decision logged.
+**Not yet verified:** no parallel run has used it.
+
 ## 2026-12-11 (later) — Ask before running agents in parallel
 
 At the operator's request: `collaboration.md` asks for the operator's yes before agents run in
