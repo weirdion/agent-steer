@@ -56,7 +56,7 @@ An agent adopting the practice must not read "propose, don't impose" at the stru
 ## Design constraints (for anyone editing this repo)
 
 1. **Public and project-agnostic.** Treat every file as world-readable. No repo names, no stacks, no machines, no paths, no personal detail. If a rule can't be stated without naming a project, it isn't a steer rule — it's a project rule.
-2. **Indexed, not dumped.** New guidance gets a one-line `INDEX.md` entry with a *when-this-applies* hook. Guidance that can't earn a hook probably isn't load-bearing.
+2. **Indexed, not dumped.** New guidance gets a one-line `INDEX.md` entry with a *when-this-applies* hook. Guidance that can't earn a hook probably isn't load-bearing. After you add, rename or remove a file or a skill, run `scripts/check-index.sh`: it fails when the INDEX and the files disagree.
 3. **Rules carry their *why*.** A rule without a reason can't be applied to an edge case and can't be revised deliberately. State the reason, briefly.
 4. **No invented precision.** Qualitative guidance an agent can actually judge — not fabricated metrics (complexity thresholds, health indices, decay rates) that read authoritative but measure nothing.
 5. **Scars are welcome.** This repo evolves. When a lesson proves *universal* (not project-specific), it belongs here, with the reasoning that earned it. `git log` should read as the evolution of how work is done.

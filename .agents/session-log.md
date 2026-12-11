@@ -4,6 +4,14 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — A consistency check for the INDEX
+
+Fourth gap. `scripts/check-index.sh` fails when a guidance file or a skill has no INDEX row, an
+INDEX link is broken, a skill's name differs from its folder, or a skill points to a missing file.
+The README's "Indexed, not dumped" constraint says to run it. Passes on the current tree, catches
+all five failure cases on a throwaway copy, and is clean under `shellcheck`. Nothing runs it
+automatically. Decision logged.
+
 ## 2026-12-11 (later) — Align before you build
 
 Third gap. `workflow.md` gains "Align before you build": for large or unclear work, ask in rounds

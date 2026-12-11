@@ -191,3 +191,22 @@ is. `collaboration.md` already loads on every interaction.
 
 **Rejected:** a diagram in every file for review (a diagram only where the subject has parts,
 steps or states), HTML pages, and the trademark in the skill's name.
+
+## 2026-12-11 — The steer's first script: an INDEX consistency check
+
+**Decision:** `scripts/check-index.sh`, in POSIX `sh` with no dependencies, checks that the INDEX
+and the files agree: every guidance file and skill has a row, every INDEX link resolves, every
+skill's name matches its folder, and every file that a skill points to exists. The README's
+"Indexed, not dumped" constraint says to run it after a file or a skill is added, renamed or
+removed. Nothing runs it automatically.
+
+**Why:** the INDEX is how an agent finds guidance, and a file with no row is invisible to it. Each
+new file and skill adds rows by hand, and a reading check misses a dropped row easily. A
+colleague's skill pack keeps the same kind of check for its catalog, which suggested it.
+
+**Why a script here, when skills hold no code:** it checks the steer itself and is not guidance
+for projects, so the rule that skills are pointers does not apply. It lives at the root in
+`scripts/`, not in a skill.
+
+**Rejected:** a CI job or a commit hook. The steer has no CI, and a hook would have to be set up
+on each clone. Add one if the check is skipped in practice.
