@@ -16,14 +16,14 @@ Stand up a project agent directory that: points at the steer, captures what *thi
 
 3. **Sketch the architecture, lightly.** Even a few lines: the shape, the major pieces, the structural decisions already made. Expand as the structure firms up. Don't over-specify a design that hasn't been built.
 
-4. **Create the durable-vs-live scaffold.** A context index (even with one or two topics), a decisions log (seed it with the founding choices and *why* — stack, structure, anything already settled), a backlog (for scoped-but-unbuilt work), and a live-state log (for the session handoff). These can start nearly empty; what matters is that the homes exist so knowledge lands in the right layer from day one. See [../ways-of-working/knowledge-layers.md](../ways-of-working/knowledge-layers.md).
+4. **Give each kind of knowledge a home when it first arrives.** A decisions log when the first choice is settled, seeded with its *why*. A backlog when the first piece of work is deferred. A live-state log once the work spans more than one session. A context index once there is more than the "what and why" to point to. A short project may never need some of them, and that is fine. See [../ways-of-working/knowledge-layers.md](../ways-of-working/knowledge-layers.md) for what each one holds.
 
-5. **Add project-specific homes only as needed.** A needs-verification checklist if the agent won't be able to run the thing. A memory dir when the first behavior-shaping lesson appears — not before. Don't create empty ceremony.
+5. **The same holds for project-specific homes.** A needs-verification checklist when the agent first can't run the thing. A memory dir when the first behavior-shaping lesson appears, not before. Don't create empty ceremony.
 
 6. **State the load-bearing local rules — only the real ones.** If the project has a genuine, known constraint from the start (a hard security boundary, a specific convention the operator insists on), write it as LOCAL with its *why*. If it doesn't, write nothing — the spine and ways-of-working already cover the defaults.
 
 ## What "done" looks like
 
-A fresh session can read the steer, then the project's agent directory, and know: what this is, how it's shaped, what's decided, what's deferred, and where work stands. If that boot works, the scaffold is complete. Everything else the project earns as it grows.
+A fresh session can read the steer, then the project's agent directory, and know what this is and how it's shaped. As the project grows, it also learns what's decided, what's deferred and where work stands, from homes that exist because something needed them. If that boot works, the scaffold is complete. Everything else the project earns as it grows.
 
-*Why start thin:* a new project loaded up with inherited-looking rules it never earned is cargo cult — nobody believes rules that don't trace to a scar. Start with identity and the empty homes; let the specifics accrete from real experience. The steer supplies the discipline; the project supplies the story, over time.
+*Why start thin:* a new project loaded up with inherited-looking rules it never earned is cargo cult — nobody believes rules that don't trace to a scar. Start with identity, and let the homes and the specifics accrete from real experience. The steer supplies the discipline; the project supplies the story, over time.

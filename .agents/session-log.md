@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Adoption homes on first need
+
+From the whole-repo review. `adoption/new-project.md` creates each knowledge home when it first has
+content, not as a scaffold. The local path to the steer in a project's boot doc stays, for the
+reason in `decisions.md`. Decision logged.
+
 ## 2026-12-11 (later) — Guidance for logs that grow
 
 From the whole-repo review. `knowledge-layers.md` gains "As the logs grow": point forward from a

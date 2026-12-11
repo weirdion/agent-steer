@@ -229,3 +229,19 @@ decision stands: the spine is unchanged, and the gate is unchanged for the other
 
 **Rejected:** moving the reply rules into the spine. They are the operator's taste, not fixed
 behavior, so they stay in preferences.
+
+## 2026-12-11 — Knowledge homes are created on first need, and the steer is named by local path
+
+**Decision:** A new project gets each knowledge home (decisions, backlog, live state, a context
+index) when it first has something for it, not as a scaffold at adoption. A project keeps naming
+the steer by a local path in its boot doc, as the README shows, not by the steer's repository URL.
+
+**Why first need:** the adoption guide created four homes up front, against the steer's own "do
+not create an empty layer" and the 2026-12-03 rule for `local/`. A short project paid for homes
+that it never used.
+
+**Why a local path:** a committed project doc that names the steer's repository would point every
+reader, on every device, to it. A local path names nothing outside the device, and a device
+without the steer reveals nothing about where it lives. A whole-repo review had flagged the path
+as a leak of the username and machine. The operator keeps it deliberately, so this is not a
+finding to raise again.
