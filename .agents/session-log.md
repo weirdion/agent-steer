@@ -4,6 +4,13 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Guidance for logs that grow
+
+From the whole-repo review. `knowledge-layers.md` gains "As the logs grow": point forward from a
+revised decision, index the decisions once the log outgrows one read, and move old live state to
+an archive when nobody reads it. The steer's own revised decisions now carry forward pointers.
+Its decisions log still reads in one pass, so it has no index yet.
+
 ## 2026-12-11 (later) — Boot set made honest; hooks trimmed
 
 From a whole-repo review. `preferences/collaboration.md` now loads at boot with the spine, as it

@@ -97,6 +97,16 @@ When a later session proves an earlier entry *wrong* (a fix that didn't hold, a 
 
 *Why keep the wrong turns:* the record of what you ruled out, and why, is often worth more than the answer — especially for debugging and root-cause work, where the value is "here's why the other four hypotheses were wrong," not just "here's the cause." A log that only shows the winning path invites the next session to re-explore the dead ends.
 
+## As the logs grow
+
+Decisions and live state only grow, and a project that lives for years reads both. Keep them easy to read, not short.
+
+- **Point forward from a revised decision.** When a later entry revises a decision, add a one-line note to the old entry that names the new one. A reader then learns what stands without reading the whole log.
+- **Index the decisions once the log outgrows one read.** One line for each decision that still stands, with its date. The entries stay as they are.
+- **Move old live state out when nobody reads it.** Entries that later sessions no longer consult can move to an archive next to the log, with their superseded markers. The top stays the handoff.
+
+*Why:* append-only keeps the reasons, and that is its value. But a log that must be read end to end to know what holds today costs more every session, and an agent that skims it misses the one revision that matters.
+
 ## Document the *why*, everywhere
 
 Across all layers, favor the reason over the restatement. Decisions record *why this and not that*. Context explains *why it's built this way*. Commit bodies explain *why*, not *what*. The "what" is in the diff and the code; the "why" is the thing that doesn't survive unless you write it down.

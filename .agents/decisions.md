@@ -23,6 +23,7 @@ Settled choices about the steer itself, with date and rationale. Append-only —
 **Bonus:** the INDEX gate makes the agent-steer blog post's claim ("load the small always-on spine") honest before it ships.
 
 **The framing that resolved it:** accept vs. optimize is not one decision — it's per-layer. Pay for behavior always (always needed); pay for on-relevance content never, until its hook fires. What the test measured wasn't the cost of the design — it was the cost of the design not being followed, which is a far cheaper problem than a redesign.
+*See 2026-12-11:* the preferences now load at boot with the spine. The spine itself is unchanged.
 
 ## 2026-09-17 — Which cross-project practices to promote, and what to leave out
 
@@ -52,6 +53,7 @@ before a commit/push, not every turn.
 
 **The framing:** promotion is subtractive, not additive — the value is in what earns a place at the right
 altitude, and saying no to the rest is what keeps the steer from bloating into a project's changelog.
+*Revised by 2026-11-27:* self-review runs before calling work done, not only before a commit.
 
 ## 2026-11-27 — Self-review runs before "done", in four passes (revises 2026-09-17)
 
@@ -93,6 +95,7 @@ path that doesn't exist.
 
 **Rejected:** linking skills from dotfiles. It works only where dotfiles is installed, and it
 needs a line for every tool's skills folder.
+*Revised by 2026-12-03:* skills name the steer file from the agent-steer root. The real-path step is gone.
 
 
 ## 2026-12-03 — A fixed, gitignored `local/` for what must never be committed
