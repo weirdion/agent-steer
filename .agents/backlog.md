@@ -24,3 +24,27 @@ entries, and an audit costs a pass over every project's memory.
 
 **Pull-forward trigger:** a memory index grows past what a boot scan reads comfortably, or an
 over-broad memory turns up that no misfire had caught.
+
+## A checker for plain technical English
+
+**What:** A short script that flags long sentences, semicolons, em dashes and stock words in a
+file, and compares a rewrite with its source for lost numbers, paths, code and hedges.
+
+**Why deferred (2026-12-11):** skills in the steer are pointers with no code, and a script is a
+new kind of artifact to maintain. The rules in `ways-of-working/writing.md` are short enough to
+check by reading.
+
+**Pull-forward trigger:** a rewrite of steer guidance loses a fact or changes a rule's strength,
+and a reading check did not catch it.
+
+## Rewrite the steer in plain technical English
+
+**What:** Rewrite the steer's older files by `ways-of-working/writing.md`, one file per commit,
+with the fact check that file describes. Do the spine last, because a change in its strength
+changes every project's behavior.
+
+**Why deferred (2026-12-11):** it touches every file, and the gain is clarity, not a fix. New and
+edited text follows the rules from now on, so the old text shrinks as files are worked.
+
+**Pull-forward trigger:** the operator asks, or an agent misreads a rule in an older file because
+of how it is written.

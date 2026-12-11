@@ -4,6 +4,14 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Plain technical English
+
+At the operator's request, after a look at a colleague's skill pack: `ways-of-working/writing.md`
+holds plain technical English based on ASD-STE100, in new words. The pointer skill
+`technical-english` links to it, and `collaboration.md` holds the core for replies. The checker
+and a rewrite of the older files are in `backlog.md`. Decision logged.
+**Not yet verified:** the skill is not linked into any tool yet.
+
 ## 2026-12-11 (later) — Find a lesson's cause before recording it
 
 From the operator's idea, checked against the decisions and layers, drafted and approved:

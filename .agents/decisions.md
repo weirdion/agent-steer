@@ -170,3 +170,24 @@ are left optional, for a tool where the skill proves skimmed.
 **Rejected:** a separate "lessons" file or a restructure of `memory-discipline.md`. The
 2026-09-17 decision turned down restructuring a layer split that works, and two of the five
 causes route through rules the file already has.
+
+## 2026-12-11 — Plain technical English, based on ASD-STE100
+
+**Decision:** The steer gains `ways-of-working/writing.md` and a pointer skill,
+`technical-english`. The rules are the sentence rules of ASD-STE100 in full, with the vocabulary
+only as far as it sounds natural. They also cover how to rewrite without losing a fact or changing
+its strength. They apply to replies, files and agent instructions. The core for replies sits in
+`preferences/collaboration.md`, because that file loads on any interaction. A checker script and
+a rewrite of the older steer files are deferred to `backlog.md`.
+
+**Why:** the operator wants it as the default. The steer's lean rules remove ceremony but say
+nothing about how a sentence is built. Agent instructions are read by agents that act on the
+words, and a rewrite that changes a rule's strength changes every project's behavior. The idea
+came from a colleague's skill pack. The text here is new, and ASD-STE100 is credited as the
+source.
+
+**Not in the spine:** it would add to the boot cost that the 2026-07-20 decision accepted as it
+is. `collaboration.md` already loads on every interaction.
+
+**Rejected:** a diagram in every file for review (a diagram only where the subject has parts,
+steps or states), HTML pages, and the trademark in the skill's name.
