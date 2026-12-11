@@ -12,18 +12,21 @@ Deferred steer work. Each entry: what it is, why it's parked, and what would pul
 
 **Pull-forward trigger:** a *gated* spine-only boot (INDEX + `spine/` only, on-relevance layers correctly not read) still measures too heavy in real use. Measure first; don't rebuild what isn't heavy.
 
-## Periodic memory audit
+## Periodic audit of memory and of the steer's own rules
 
-**What:** Go through each memory entry and apply the counter-example test from
-`ways-of-working/memory-discipline.md` ("Before recording a lesson, find its cause"): narrow,
-merge or delete entries that are broader than the case that earned them.
+**What:** Go through each memory entry and each steer rule, and apply the counter-example test from
+`ways-of-working/memory-discipline.md` ("Before recording a lesson, find its cause"). Narrow, merge
+or delete what is broader than the case that earned it. For steer rules, look hardest at two kinds:
+a rule whose evidence stayed thin (its decision entry says so), and a rule that no longer prevents
+anything because agents stopped making that mistake.
 
-**Why deferred (2026-12-11):** memories that misfire are already narrowed when they misfire,
-through the *miscalibrated guidance* cause. Nothing shows yet that this misses over-broad
-entries, and an audit costs a pass over every project's memory.
+**Why deferred (2026-12-11):** memories and rules that misfire are already narrowed when they
+misfire, through the *miscalibrated guidance* cause. Nothing shows yet that this misses over-broad
+entries, and an audit costs a pass over every project's memory and the whole steer.
 
-**Pull-forward trigger:** a memory index grows past what a boot scan reads comfortably, or an
-over-broad memory turns up that no misfire had caught.
+**Pull-forward trigger:** a memory index grows past what a boot scan reads comfortably, an
+over-broad memory or rule turns up that no misfire had caught, or a change of model makes a
+rule's failure mode look obsolete.
 
 ## A checker for plain technical English
 

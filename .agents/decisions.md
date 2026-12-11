@@ -174,6 +174,8 @@ are left optional, for a tool where the skill proves skimmed.
 2026-09-17 decision turned down restructuring a layer split that works, and two of the five
 causes route through rules the file already has.
 
+**Evidence:** the operator's practice, ratified. No misfiring memory on record yet.
+
 ## 2026-12-11 — Plain technical English, based on ASD-STE100
 
 **Decision:** The steer gains `ways-of-working/writing.md` and a pointer skill,
@@ -195,6 +197,8 @@ is. `collaboration.md` already loads on every interaction.
 **Rejected:** a diagram in every file for review (a diagram only where the subject has parts,
 steps or states), HTML pages, and the trademark in the skill's name.
 
+**Evidence:** the operator's preference, ratified. ASD-STE100 has decades of use in technical manuals. Its effect on agent text is untested here.
+
 ## 2026-12-11 — The steer's first script: an INDEX consistency check
 
 **Decision:** `scripts/check-index.sh`, in POSIX `sh` with no dependencies, checks that the INDEX
@@ -214,6 +218,8 @@ for projects, so the rule that skills are pointers does not apply. It lives at t
 **Rejected:** a CI job or a commit hook. The steer has no CI, and a hook would have to be set up
 on each clone. Add one if the check is skipped in practice.
 
+**Evidence:** a tool, not a rule. It catches the five failure cases tested on a copy.
+
 ## 2026-12-11 — Preferences load at boot; INDEX hooks hold only the trigger
 
 **Decision:** The boot set is the INDEX, the spine and `preferences/collaboration.md`. Each INDEX
@@ -230,6 +236,8 @@ decision stands: the spine is unchanged, and the gate is unchanged for the other
 **Rejected:** moving the reply rules into the spine. They are the operator's taste, not fixed
 behavior, so they stay in preferences.
 
+**Evidence:** measured (boot word counts) and found in review. No recorded misload yet.
+
 ## 2026-12-11 — Knowledge homes are created on first need, and the steer is named by local path
 
 **Decision:** A new project gets each knowledge home (decisions, backlog, live state, a context
@@ -245,3 +253,19 @@ reader, on every device, to it. A local path names nothing outside the device, a
 without the steer reveals nothing about where it lives. A whole-repo review had flagged the path
 as a leak of the username and machine. The operator keeps it deliberately, so this is not a
 finding to raise again.
+
+**Evidence:** found in review against the steer's own rules. The local path is the operator's call.
+
+## 2026-12-11 — Three review rules from an outside skill pack
+
+**Decision:** Three gaps found in a colleague's skill pack became steer rules, in the steer's own
+words: fixes from a review get their own pass (`self-review.md`), no conversation residue in
+committed text (`workflow.md`, Commits), and alignment in rounds before large or unclear work
+(`workflow.md`). Nothing from the pack was copied.
+
+**Why:** each covers a failure that the steer had no rule for, and the operator judged each worth
+having. The steer's other review rules already matched the pack's closely, which suggests the
+three fit the same practice.
+
+**Evidence:** one outside source, ratified by the operator. None has a recorded case in the
+operator's projects yet, so they are the first to revisit in an audit.

@@ -4,6 +4,13 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Rules say what earned them
+
+From the whole-repo review. README constraint 5 names the two ways a rule enters the steer
+(recurrence across projects, or the operator's ratified practice), and decision entries record
+which way and the evidence so far. Today's decisions carry evidence lines, and the three rules from
+the outside pack have their own entry. The audit in `backlog.md` now covers the steer's rules too.
+
 ## 2026-12-11 (later) — Adoption homes on first need
 
 From the whole-repo review. `adoption/new-project.md` creates each knowledge home when it first has
