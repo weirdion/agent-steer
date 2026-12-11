@@ -2,6 +2,8 @@
 
 The conduct rule says *verify before claiming done*. This is the mechanism that makes it real, and the way to handle the case an agent hits constantly: **the thing that needs verifying can't be verified by the agent.**
 
+*In an exploratory track,* done is a recorded learning, not a working feature (see [the exploratory notion of done](../spine/conduct.md#the-exploratory-notion-of-done)). This file still applies to every claim the learning makes: a result reported as observed must have been observed.
+
 ## Verify by running, first
 
 The strongest verification is observed behavior: run the tests, run the command, exercise the real path, read the actual logs. Prefer this over reasoning about whether it should work.

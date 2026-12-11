@@ -4,6 +4,11 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Exploratory notes on the correctness files
+
+From the whole-repo review. `workflow.md`, `verification.md` and `self-review.md` each gain one line
+on how they read in an exploratory track, as README constraint 7 asks.
+
 ## 2026-12-11 (later) — Rules say what earned them
 
 From the whole-repo review. README constraint 5 names the two ways a rule enters the steer

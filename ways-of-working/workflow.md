@@ -14,6 +14,8 @@ How a non-trivial task moves from intent to shipped. The loop is small and alway
 
 The loop is a spiral, not a line: verify can send you back to implement; assess can surface a fork that changes the plan.
 
+*In an exploratory track,* the loop holds, but Verify becomes capture: record what was tried, what happened and what it rules out (see [the exploratory notion of done](../spine/conduct.md#the-exploratory-notion-of-done)). Alignment still pays: an experiment with an unclear question gives an unclear answer.
+
 ## Align before you build
 
 If the work is large, or its intent is unclear, close the gap between what the operator means and

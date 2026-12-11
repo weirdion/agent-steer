@@ -26,6 +26,8 @@ the current state finds nothing to fix.
 whatever the size of the work. The `full-review` skill in this steer's `skills/` is the same
 request as a command, for tools that support skills.
 
+*In an exploratory track,* the counter-checks and the devil's advocate apply in full, because a research answer is a set of claims. The mutation pass and the staging checks apply only to code that ships.
+
 This review runs on every piece of work, and its security check covers the change in front of you.
 A periodic scan of a whole system's threats is a different job, run far less often: see
 [security-threat-review.md](security-threat-review.md).
