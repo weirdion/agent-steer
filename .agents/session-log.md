@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Hard checks for rules that must never break
+
+From the whole-repo review (finding 10) and the research. `boot-contract.md` says that a rule
+which must never break also gets a hook or a permission rule in the tool, set up per project or
+device. The steer stays guidance.
+
 ## 2026-12-11 (later) — Parallel agents
 
 From the operator's request and external research on Claude Code, Kiro, AWS AI-DLC and community
