@@ -10,11 +10,14 @@ confirms its own assumptions. The perspective shift is the whole point.
 
 **Before calling non-trivial work done**, not only before a commit. Work includes code, and also a
 plan, a decision, a design, a recommendation, a research answer: anything someone will act on or
-build on. Run it again, for the staging and push checks, before pushing.
+build on. Before you commit or push, the staging and push checks in
+[workflow.md](workflow.md#before-you-commit-and-push) apply as well.
 
-**Scale it to the blast radius.** Small, reversible work gets a short pass and a one-line report.
-Work that is hard to reverse, touches security, or that others will build on gets all four passes,
-reported in full.
+**Scale it to the blast radius.** Small, reversible work gets a short pass: usually the
+bigger-picture, assumption and security checks (1, 2 and 5), and the last self-critique question,
+with a one-line report. Work that is hard to reverse, touches security, or that others will build
+on gets all four passes, reported in full. Between the two, run the passes that the risk points to,
+and say which ones ran.
 
 **Fixes are new work.** A fix that a review caused has not been reviewed itself. Before you call
 the work clean, or push it, run the passes again on what changed since the review. Scale this
@@ -106,27 +109,10 @@ is the half that fails in the real run.
 glue between systems is where defects cluster, while settled, exercised code is usually clean. "It's
 never been run but it's probably fine" is the assumption this pass exists to kill.
 
-#### Mutation pass on the rules that matter
+#### The mutation pass
 
-A passing test proves the code works. It doesn't prove the test would notice if the code stopped
-working. For every **security or state rule** in the change (an authorization check, a validation, a
-uniqueness or ownership condition, an expiry), remove or invert the protection, run the tests, and
-confirm at least one goes red. Then restore it.
-
-- **A mutant that doesn't compile hasn't been caught.** The compiler or linter rejected it, not a
-  test. Rewrite the mutation so it builds while still disabling the check.
-- **A surviving mutant is a finding, and it's one of two things:**
-  - a **test gap**: no test exercises the case. Fix the test, ideally with a fixture that isolates
-    the case, so shared state can't make it pass by accident;
-  - a **dead check**: some other path already forces the outcome. Delete it, and leave a comment
-    saying what enforces the rule instead. Then confirm no test was only exercising the dead check.
-- **Chase every survivor to the end, and report the score** (caught of total). A first pass that
-  catches most mutants usually hides the interesting ones in the remainder.
-
-*Why:* review in the author's frame trusts the tests; this checks them. It finds the untested branch
-that a green suite hides, and it finds redundant checks that look like defense but protect nothing,
-which are clutter the next reader has to reason about. Scope it to rules whose failure would be a
-security or data-integrity incident. It isn't coverage-chasing.
+If the change touches a security or state rule, run the [mutation pass](mutation-pass.md). It checks
+that the tests on that rule can fail.
 
 ### 3. Devil's advocate
 
@@ -176,22 +162,9 @@ the work is theater. The output that earns its cost is "I found three things wro
 - Say which state the review covered, such as the commit. Call the work clean only when the last
   pass ran on the state that you hand over.
 
-## Staging and push have their own reviews
+## Why it is its own discipline
 
-The code review can be thorough and the *staging* still wrong. Three checks that live outside the diff:
-
-- **Review what you're staging, not only what you wrote.** Look at the actual staged set before
-  committing; never stage everything blind. The thorough part is easy to get right while a stray file
-  the repo's own rules forbid rides along unnoticed. Search the added lines for changelog wording
-  and conversation residue too (see [workflow.md](workflow.md#commits)).
-- **Ask what *pushing* will do.** A push isn't inert — a pushed CI config runs, and can publish an
-  artifact or trigger a downstream pipeline the moment it lands on the default branch. State what will
-  run *before* pushing, not after it's already running.
-- **Check CI after pushing.** A pipeline that fails silently on every push, with nobody looking, is a
-  standing failure dressed as background noise. Red CI is a finding, not scenery — confirm green, or
-  treat the red as the outstanding item it is.
-
-*Why this is its own discipline, not a checklist item:* the failure it prevents isn't sloppy code —
+The failure it prevents isn't sloppy code —
 it's *confident* code. The bugs a reviewer-frame pass catches are precisely the ones the author frame
 couldn't see, because the author already believes them correct. The cost is a few minutes; the thing
 it prevents is a false "done" built on an unchecked assumption, shipped and pushed.

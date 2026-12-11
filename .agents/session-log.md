@@ -4,6 +4,13 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — Self-review split by when each part fires
+
+From the whole-repo review. The mutation pass moved, unchanged, to `ways-of-working/mutation-pass.md`
+with its own INDEX trigger. The staging and push checks moved, unchanged, to `workflow.md` under
+Commits. `self-review.md` says what a short pass usually covers, and that work between small and
+large runs the passes its risk points to. It drops from 2,125 to 1,792 words.
+
 ## 2026-12-11 (later) — Exploratory notes on the correctness files
 
 From the whole-repo review. `workflow.md`, `verification.md` and `self-review.md` each gain one line

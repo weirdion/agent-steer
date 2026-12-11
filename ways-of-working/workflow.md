@@ -83,6 +83,22 @@ Do the task in front of you. Don't fold in an ambitious refactor, delete adjacen
 
 *Why one-change-per-commit:* history is read to understand how the project got here. A commit that does one thing is a legible step; a commit that does five is a wall the reader has to untangle.
 
+
+### Before you commit and push
+
+The code review can be thorough and the *staging* still wrong. Three checks that live outside the diff:
+
+- **Review what you're staging, not only what you wrote.** Look at the actual staged set before
+  committing; never stage everything blind. The thorough part is easy to get right while a stray file
+  the repo's own rules forbid rides along unnoticed. Search the added lines for changelog wording
+  and conversation residue too (see above).
+- **Ask what *pushing* will do.** A push isn't inert — a pushed CI config runs, and can publish an
+  artifact or trigger a downstream pipeline the moment it lands on the default branch. State what will
+  run *before* pushing, not after it's already running.
+- **Check CI after pushing.** A pipeline that fails silently on every push, with nobody looking, is a
+  standing failure dressed as background noise. Red CI is a finding, not scenery — confirm green, or
+  treat the red as the outstanding item it is.
+
 ## When you're blocked
 
 If the real approach is blocked, stop and surface it — the obstacle, the options, a recommendation. Don't quietly ship the easier thing (see [../spine/conduct.md](../spine/conduct.md)). Don't burn the session re-trying the same failing thing; after a genuine attempt, bring it back.
