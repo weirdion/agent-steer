@@ -180,7 +180,8 @@ The code review can be thorough and the *staging* still wrong. Three checks that
 
 - **Review what you're staging, not only what you wrote.** Look at the actual staged set before
   committing; never stage everything blind. The thorough part is easy to get right while a stray file
-  the repo's own rules forbid rides along unnoticed.
+  the repo's own rules forbid rides along unnoticed. Search the added lines for changelog wording
+  and conversation residue too (see [workflow.md](workflow.md#commits)).
 - **Ask what *pushing* will do.** A push isn't inert — a pushed CI config runs, and can publish an
   artifact or trigger a downstream pipeline the moment it lands on the default branch. State what will
   run *before* pushing, not after it's already running.

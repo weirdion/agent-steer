@@ -54,7 +54,7 @@ Do the task in front of you. Don't fold in an ambitious refactor, delete adjacen
 
 - One logical change per commit. Small commits over big ones. Commit at sensible boundaries — a focused unit of work — not per line, not all at the end.
 - Message: short imperative title. Body only when the *why* isn't obvious from the title and diff, and then kept tight. The body explains *why*, not *what*.
-- No changelog-style comments in code ("this now…", "removed the call to…") — the diff and history carry that.
+- Write committed text for a reader who has only the repository. Code, and docs that describe the current state, carry no changelog ("this now…", "removed the call to…"). The diff and the history carry that. No committed text, messages and logs included, carries residue of the conversation that produced it ("as discussed", "as you asked", "verified live"). State the reason in words instead. Before committing, search your added lines for both.
 - Match the repo's existing message style. Credit AI assistance with a co-author trailer where that's the repo's convention.
 - Don't skip verification hooks. Don't amend or force-push what's already pushed. Commit your own focused work — don't sweep unrelated dirty files into it.
 

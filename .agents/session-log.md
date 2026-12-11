@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-11 (later) — No conversation residue in committed text
+
+Second gap. The changelog rule in `workflow.md` (Commits) was widened, not joined by a new rule.
+It covers docs as well as code, and it keeps residue of the conversation ("as discussed",
+"verified live") out of all committed text. The staging check in `self-review.md` points to it.
+
 ## 2026-12-11 (later) — Self-review: fixes are new work
 
 First of four gaps found in a colleague's skill pack, written in the steer's own words.
