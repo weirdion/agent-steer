@@ -237,6 +237,8 @@ decision stands: the spine is unchanged, and the gate is unchanged for the other
 behavior, so they stay in preferences.
 
 **Evidence:** measured (boot word counts) and found in review. No recorded misload yet.
+*Extended 2026-12-12:* the `boot-contract.md` hook matched every session start, so the file loaded at each boot
+and the counts above left it out. The hook now names only setup, a change, and a resume after compaction.
 
 ## 2026-12-11 — Knowledge homes are created on first need, and the steer is named by local path
 

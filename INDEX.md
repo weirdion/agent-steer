@@ -15,7 +15,7 @@ A hook names when to load a file, not what the file says. Keep it to the trigger
 
 | Topic | When to load |
 |---|---|
-| [ways-of-working/boot-contract.md](ways-of-working/boot-contract.md) | Starting a session in a project, or setting up a project's read-first sequence. |
+| [ways-of-working/boot-contract.md](ways-of-working/boot-contract.md) | Setting up or changing a project's read-first sequence, or resuming after context compaction. |
 | [ways-of-working/knowledge-layers.md](ways-of-working/knowledge-layers.md) | Deciding where a piece of knowledge belongs, or updating any layer. Also before writing anything that must not be committed. |
 | [ways-of-working/workflow.md](ways-of-working/workflow.md) | Taking on a non-trivial task, or before any commit or push. |
 | [ways-of-working/verification.md](ways-of-working/verification.md) | Claiming that something works, or tracking what the agent cannot confirm itself. |
