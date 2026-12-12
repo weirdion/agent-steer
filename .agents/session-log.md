@@ -4,6 +4,19 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-12 — Review fixes before merge
+
+A review of the 2026-12-11 work on branch `feature/guidance-gaps-and-parallel-agents` led to these fixes:
+- Claims between parallel agents live where every worktree sees them, not in `local/`.
+- The staging and push checks apply to every commit, and the `workflow.md` hook says so.
+- The `boot-contract.md` hook no longer matches every session.
+- `writing.md` no longer overstates how much of ASD-STE100 it applies.
+- The sub-agent rule says what parallelism means for one sub-agent.
+- The hard-checks rule has its decision entry, and two log entries are corrected.
+- `scripts/check-index.sh` is removed. Decision logged.
+
+**Next:** merge the branch to `main`. It is not pushed.
+
 ## 2026-12-11 (later) — Skills where links fail
 
 The INDEX skill step now covers tools that don't follow links: point the tool's configuration at
@@ -79,6 +92,7 @@ INDEX link is broken, a skill's name differs from its folder, or a skill points 
 The README's "Indexed, not dumped" constraint says to run it. Passes on the current tree, catches
 all five failure cases on a throwaway copy, and is clean under `shellcheck`. Nothing runs it
 automatically. Decision logged.
+*Superseded 2026-12-12:* the script is removed.
 
 ## 2026-12-11 (later) — Align before you build
 
