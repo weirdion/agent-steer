@@ -19,7 +19,7 @@ Merged to `main`. The `record-lesson` and `technical-english` skills are linked 
 personal skills folder.
 
 **Not yet verified:** whether either skill fires on its own, and whether a Kiro `resources` path loads
-a steer skill.
+a steer skill. No parallel run has used `parallel-agents.md`.
 
 ## 2026-12-11 (later) — Skills where links fail
 
@@ -163,6 +163,7 @@ confining than the draft.
 confirms the `check-ignore` step and the JSON's round trip on a re-run.
 *Partly superseded 2026-12-11:* linked into Claude Code's personal skills folder on 2026-12-07.
 The run on a real target is still unconfirmed.
+*Superseded 2026-12-12:* the operator has run the skill on several repositories, and it works well.
 
 ## 2026-11-27 (later) — `skills/full-review`, installed on boot
 
