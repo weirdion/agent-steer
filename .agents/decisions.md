@@ -318,3 +318,15 @@ Kiro until links work.
 
 **Rejected:** a copy with a drift check. It reverses "never copy", and a check that is not run
 lets the copy drift anyway.
+
+## 2026-12-12 — Hard checks for rules that must never break
+
+**Decision:** `boot-contract.md` says that a rule which must never break also gets a hook or a
+permission rule in the tool, set up per project or per device. The steer states the rule and holds
+no hook itself.
+
+**Why:** an instruction file guides an agent but does not stop it. For a secret in a commit or a
+destructive command, one miss is already the incident.
+
+**Evidence:** found in review, and supported by the tools' own docs. No recorded case in the operator's
+projects yet. The rule was added on 2026-12-11 without an entry.

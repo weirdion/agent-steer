@@ -14,7 +14,7 @@ a steer skill. If it doesn't, Kiro runs without steer skills until links work.
 
 ## 2026-12-11 (later) — Hard checks for rules that must never break
 
-From the whole-repo review (finding 10) and the research. `boot-contract.md` says that a rule
+From the whole-repo review and the research on parallel agents. `boot-contract.md` says that a rule
 which must never break also gets a hook or a permission rule in the tool, set up per project or
 device. The steer stays guidance.
 
@@ -39,7 +39,7 @@ without asking, which is the case this rule covers.
 From the whole-repo review. The mutation pass moved, unchanged, to `ways-of-working/mutation-pass.md`
 with its own INDEX trigger. The staging and push checks moved, unchanged, to `workflow.md` under
 Commits. `self-review.md` says what a short pass usually covers, and that work between small and
-large runs the passes its risk points to. It drops from 2,125 to 1,792 words.
+large runs the passes its risk points to. It drops from 2,160 to 1,791 words.
 
 ## 2026-12-11 (later) — Exploratory notes on the correctness files
 
