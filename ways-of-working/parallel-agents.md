@@ -25,9 +25,11 @@ Before agents run in parallel, ask the operator, with the count, the tasks and t
 - **A layer of its own for each agent:** its boot doc, its session log and its backlog. Each boot
   doc reads the steer, then the shared layer, then the agent's own files.
 - **Put the shared layer where every agent can read it.** Usually that is a repository of its own,
-  or the repository that the work centers on. Short-lived coordination, such as claims and status,
-  can stay in the gitignored `local/` of the shared layer. Anything that a later session needs
-  goes to a committed layer.
+  or the repository that the work centers on. Anything that a later session needs goes to a
+  committed layer.
+- **Keep claims and status where every agent sees a change at once.** Use a tracker, or one folder at
+  a fixed path outside the agents' worktrees. Do not use a worktree's `local/`: a gitignored file
+  there does not reach the other worktrees. A file on a branch reaches them only after a merge.
 - **Repositories of one system can point at each other** in their committed docs (see the
   redaction rule in [memory-discipline.md](memory-discipline.md#redaction--hard-rule)).
 
@@ -74,8 +76,8 @@ Before agents run in parallel, ask the operator, with the count, the tasks and t
 - **Do not combine private data, untrusted content and a way to send data out in one agent.**
   Together, the three let injected text leak the data. Split them across agents with narrower
   access, or bring the case to the operator.
-- **Keep secrets and sensitive findings out of shared files.** They stay in `local/`, or in a
-  tracker with restricted visibility.
+- **Keep secrets and sensitive findings out of shared files.** Secrets stay in a secret store.
+  Sensitive findings stay in `local/`, or in a tracker with restricted visibility.
 - **Stop an exchange that makes no progress.** If agents message each other back and forth without
   moving the work, stop and report to the operator. Each message costs usage.
 
