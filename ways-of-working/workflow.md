@@ -61,7 +61,7 @@ you've read, the decisions) is exactly what the implementer needs, and a sub-age
 that context, and pays a round trip where a same-session fix is immediate. A sub-agent earns its cost
 only when **all three** hold: many unfamiliar files to survey (order ~10+), the work is mechanically
 bounded (a clear, self-contained brief with little back-and-forth), and there's genuine parallelism to
-exploit. Absent all three, the coordination overhead is larger than the work.
+exploit (the sub-agent works while this session does other work, or several run at once). Absent all three, the coordination overhead is larger than the work.
 
 *Why:* spawning a sub-agent for work the current session could just do trades sub-second iteration for
 minutes-long cold starts and loses the context that made the work cheap. Reserve it for fan-out that's
