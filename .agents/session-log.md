@@ -15,7 +15,11 @@ A review of the 2026-12-11 work on branch `feature/guidance-gaps-and-parallel-ag
 - The hard-checks rule has its decision entry, and two log entries are corrected.
 - `scripts/check-index.sh` is removed. Decision logged.
 
-**Next:** merge the branch to `main`. It is not pushed.
+Merged to `main`. The `record-lesson` and `technical-english` skills are linked into Claude Code's
+personal skills folder.
+
+**Not yet verified:** whether either skill fires on its own, and whether a Kiro `resources` path loads
+a steer skill.
 
 ## 2026-12-11 (later) — Skills where links fail
 
