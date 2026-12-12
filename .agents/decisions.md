@@ -220,6 +220,7 @@ for projects, so the rule that skills are pointers does not apply. It lives at t
 on each clone. Add one if the check is skipped in practice.
 
 **Evidence:** a tool, not a rule. It catches the five failure cases tested on a copy.
+*Reversed by 2026-12-12:* the script is removed.
 
 ## 2026-12-11 — Preferences load at boot; INDEX hooks hold only the trigger
 
@@ -330,3 +331,17 @@ destructive command, one miss is already the incident.
 
 **Evidence:** found in review, and supported by the tools' own docs. No recorded case in the operator's
 projects yet. The rule was added on 2026-12-11 without an entry.
+
+## 2026-12-12 — Remove the INDEX check script (reverses 2026-12-11)
+
+**Decision:** `scripts/check-index.sh` is removed. The README asks for a reading check of the INDEX
+after a file or a skill is added, renamed or removed.
+
+**Why:** the operator questioned whether it was needed. The INDEX is short enough to read in full,
+and nothing ran the script. It also passed when the row of a file that a skill points to was missing,
+because the link in the skills table counted as the row. A check that wrongly says "ok" is worse
+than none.
+
+**Rejected:** fixing it. That means maintaining a parser for a file of about 20 rows.
+
+**Evidence:** tested on copies. It missed four of six dropped rows.
