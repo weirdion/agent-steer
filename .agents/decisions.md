@@ -198,6 +198,7 @@ is. `collaboration.md` already loads on every interaction.
 steps or states), HTML pages, and the trademark in the skill's name.
 
 **Evidence:** the operator's preference, ratified. ASD-STE100 has decades of use in technical manuals. Its effect on agent text is untested here.
+*Corrected 2026-12-12:* the sentence rules apply with the exceptions that `writing.md` states, not in full.
 
 ## 2026-12-11 — The steer's first script: an INDEX consistency check
 

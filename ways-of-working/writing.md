@@ -6,8 +6,8 @@ under time pressure. An agent acts on the words as written.
 
 The rules come from ASD-STE100, Simplified Technical English. It is the controlled English of
 aircraft maintenance manuals, where a misread step can cause an accident. The full standard also
-limits the vocabulary to an approved dictionary. This steer applies about 80% of it: the sentence
-rules in full, and the vocabulary only as far as the text still sounds natural. Call the result
+limits the vocabulary to an approved dictionary. This steer applies the sentence rules, with
+the exceptions stated below, and the vocabulary only as far as the text still sounds natural. Call the result
 "plain technical English", never "STE-compliant". ASD owns the ASD-STE100 and Simplified Technical
 English trademarks, and did not review this file.
 
