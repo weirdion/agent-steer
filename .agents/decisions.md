@@ -366,3 +366,27 @@ operator's shell setup. While repairing it, the agent ran a system backup tool f
 showed the operator an unexplained prompt for a network volume. The rule is adopted because asking
 costs one line and a hidden effect can cost the operator's setup. The sandbox finding was tested
 with one tool, and whether a sandbox would have stopped the second case was not tested.
+
+## 2026-12-26 — A `tools/` folder for tools that agents use
+
+**Decision:** `tools/` holds one folder for each tool that agents use, such as a terminal or a
+multiplexer. Each folder has the rules for that tool and may hold a reference check for one agent
+tool, with its tests. The first is `tools/rex/`. Its INDEX hook fires before a `rex` command, not
+whenever an agent runs inside Rex, so it does not load on every boot there.
+
+**Why:** agent tooling changes fast, and some new tools can reach far outside the project. Rex can
+type into and read any pane of the operator's, including other agents' panes. The rules for such a
+tool are guidance like the rest of the steer. A separate folder keeps them apart from the practice
+that applies to every project. The reference check is the hard check that `boot-contract.md` asks
+for, written once so that each device can link it.
+
+**Rejected:** keeping code out of the steer, as on 2026-12-11 for a writing checker and on
+2026-12-12 for the INDEX check script. Those scripts checked the steer itself, and a reading check
+was enough. A hook is the only way to make a tool rule hard. Its tests run by hand, because the repo
+has no CI.
+
+**Evidence:** an agent in another project drafted and tested the Rex rules against Rex 1.0.1. Review
+here found gaps that the tests missed. A `-h` inside sent text made a call free. `-S` or `-C` did
+not refuse a call of the ask tier. A bare `rex capture` without `REX_BLOCK`, or with `REX_BLOCK` set
+in the command, reads another pane. The draft also named `app`, which Rex 1.0.1 does not have. All
+are fixed and tested, and a mutation pass caught 12 of 12 mutants.

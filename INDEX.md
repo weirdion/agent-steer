@@ -1,6 +1,6 @@
 # Index
 
-**On boot, read only this INDEX, everything under `spine/`, and `preferences/collaboration.md`. Do not read the rest of `ways-of-working/`, `adoption/` or `exemplars.md` until a hook below matches the task in front of you.** The frugal path is the default, not a choice. The spine and the operator's preferences apply to every turn, so they load always. The rest loads on relevance, one file at a time, when its hook fires. Reading the whole steer up front is the failure this index exists to prevent. It inflates every boot with content that the task does not need, and an agent that reads everything loses half of it by mid-session.
+**On boot, read only this INDEX, everything under `spine/`, and `preferences/collaboration.md`. Do not read the rest of `ways-of-working/`, `adoption/`, `tools/` or `exemplars.md` until a hook below matches the task in front of you.** The frugal path is the default, not a choice. The spine and the operator's preferences apply to every turn, so they load always. The rest loads on relevance, one file at a time, when its hook fires. Reading the whole steer up front is the failure this index exists to prevent. It inflates every boot with content that the task does not need, and an agent that reads everything loses half of it by mid-session.
 
 A hook names when to load a file, not what the file says. Keep it to the trigger.
 
@@ -39,6 +39,14 @@ A hook names when to load a file, not what the file says. Keep it to the trigger
 | [adoption/new-project.md](adoption/new-project.md) | Scaffolding a fresh repo. |
 | [adoption/existing-project.md](adoption/existing-project.md) | Retrofitting a repo that already has code and history. |
 | [adoption/override-convention.md](adoption/override-convention.md) | Writing a project's local agent-directory files that diverge from the steer. |
+
+## Tools — load on relevance
+
+Guidance for one tool that agents use, with an optional reference check for it.
+
+| Topic | When to load |
+|---|---|
+| [tools/rex/README.md](tools/rex/README.md) | Before running a `rex` command. |
 
 ## Skills — check on boot, once per tool
 

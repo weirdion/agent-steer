@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(rex send:*)",
+      "Bash(rex send-key:*)",
+      "Bash(rex do:*)",
+      "Bash(rex events:*)",
+      "Bash(rex api call:*)",
+      "Bash(rex block call:*)",
+      "Bash(rex block send:*)",
+      "Bash(rex block send-key:*)",
+      "Bash(rex block stream:*)",
+      "Bash(rex server stop:*)",
+      "Bash(rex server start:*)",
+      "Bash(rex server run:*)",
+      "Bash(rex server install:*)",
+      "Bash(rex server tailscale:*)",
+      "Bash(rex hosts add:*)",
+      "Bash(rex hosts edit:*)",
+      "Bash(rex hosts remove:*)",
+      "Bash(rex skill setup:*)",
+      "Bash(rex skill remove:*)",
+      "Bash(rex forward new:*)",
+      "Bash(rex forward share:*)",
+      "Bash(rex forward ssh-agent:*)",
+      "Bash(rex -S:*)",
+      "Bash(rex --server:*)",
+      "Bash(rex block new:*)",
+      "Bash(rex config reload:*)",
+      "Bash(rex login-server:*)",
+      "Bash(rex -C:*)",
+      "Bash(rex --client:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/rex_policy_hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

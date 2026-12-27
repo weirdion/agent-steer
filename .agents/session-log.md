@@ -4,6 +4,16 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-26 (later) — Rex rules in `tools/rex/`
+
+From a draft by an agent in another project. `tools/` is a new top-level folder for tools that
+agents use. `tools/rex/` holds the tiers for `rex` commands and a Claude Code hook with a deny list,
+as a reference. Review fixed two gaps in the hook, aligned the README with the code, and changed the
+INDEX hook to fire only before a `rex` command. Decision logged.
+
+**Not yet verified:** the hook installed on a device. No adopting agent has run under these rules
+yet.
+
 ## 2026-12-26 — Ask before an action leaves the project
 
 From a brief that an agent in another project wrote. `spine/conduct.md` now asks before an action
