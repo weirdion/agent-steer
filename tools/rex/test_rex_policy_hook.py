@@ -26,7 +26,7 @@ def in_rex_pane(monkeypatch):
     "rex capture --trim", "rex block ls --json", "rex skill status",
     "/Applications/Rex.app/Contents/MacOS/rex whoami",
     "rex -h", "rex block call --help", "rex forward ssh-agent -h",
-    "rex capture --trim 2>&1", "echo $REX_BLOCK && rex whoami",
+    "rex capture --trim 2>&1", "echo $REX_BLOCK && rex whoami", "rex whoami \\\n  --json",
 ])
 def test_free(cmd):
     assert classify(cmd)[0] == FREE, cmd
@@ -44,6 +44,8 @@ def test_free(cmd):
     "rex capture -bblock:other", "rex capture -sother", "rex capture -tb other",
     "rex capture \\\n  -b other", "rex capture --format text " * 1 + "--trim " * 12 + "-b other",
     "rex new x 2>&1", "rex capture &> out -b other",
+    "rex capture -\\\nb other", "env -vi rex capture", "env -u X -i rex capture",
+    "exec -c rex capture", "rex capture; exec -lc true",
 ])
 def test_ask(cmd):
     assert classify(cmd)[0] == ASK, cmd
@@ -65,6 +67,7 @@ def test_ask(cmd):
     # a global flag before the subcommand
     "rex -v send x", "rex --color never new x",
     "rex new -Sstudio x", "rex new -S=studio x", "rex run -vS studio -- make", "rex new --server=x y",
+    "re\\\nx send x", "echo a\\\\\nrex send x", "rex new -\\\nS studio x", "rex se\\\nnd x",
     # -h or --help that is not right after the subcommand
     f"rex send -b {B} 'ls -h'", f"rex send hi -h",
     # another server or client, in any tier

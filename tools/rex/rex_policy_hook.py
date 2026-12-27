@@ -64,7 +64,8 @@ SOCKET_HINTS = re.compile(r"server\.sock|REX_SERVER\s*=|/api/control|com\.superl
 # A command that sets, clears or reads into REX_BLOCK, or clears the environment, can point
 # a bare `rex capture` at another pane. A plain `$REX_BLOCK` or `${REX_BLOCK}` only reads it.
 EXPANDS_BLOCK = re.compile(r"\$\{?REX_BLOCK\}?")
-CLEARS_ENV = re.compile(r"\benv\s+(?:-i\b|-\s|--ignore-environment\b)")
+# `env` with any option, or `exec -c`, can clear or change the environment of the call.
+CLEARS_ENV = re.compile(r"\benv\s+-|\bexec\s+-[a-zA-Z]*c")
 
 # `rex` as a command word: after start, whitespace, a separator, a quote, `(`, `$(`, `{`,
 # a backtick or a path slash. Not `prex`, `rex-open`, `rexx` or `$REX_BLOCK`.
@@ -149,7 +150,10 @@ def classify_call(words: list[str]) -> tuple[int, str]:
 
 def classify(command: str) -> tuple[int, list[str]]:
     """Return the most restrictive tier in a Bash command, and the reasons for it."""
-    command = re.sub(r"\\\r?\n", " ", command)  # a line continuation joins one command
+    # Join line continuations as bash does: an odd number of backslashes before a newline
+    # removes the last backslash and the newline, also inside a word: `re\` and `x` on the
+    # next line run `rex`. An even number leaves the newline, which ends the command.
+    command = re.sub(r"(?<!\\)((?:\\\\)*)\\\r?\n", r"\1", command)
     tier, reasons = FREE, []
     calls_rex = REX_WORD.search(command)
     if SOCKET_HINTS.search(command):

@@ -13,7 +13,9 @@ INDEX hook to fire only before a `rex` command. Decision logged.
 
 A security review after the push found three more bypasses: a line continuation, an option value
 attached to its flag such as `-bblock:other`, and a command that clears or changes `REX_BLOCK`. All
-are fixed and tested, and a mutation pass caught 8 of 8 new mutants.
+are fixed and tested, and a mutation pass caught 8 of 8 new mutants. A second round found that a continuation
+inside a word, as in `re\` before `x` on the next line, still got through, and so did `env` with
+bundled flags and `exec -c`. Fixed, and 3 of 3 mutants caught.
 
 **Not yet verified:** the hook installed on a device. No adopting agent has run under these rules
 yet.
