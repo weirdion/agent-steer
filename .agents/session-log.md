@@ -8,21 +8,21 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 From a draft by an agent in another project. `tools/` is a new top-level folder for tools that
 agents use. `tools/rex/` holds the tiers for `rex` commands and a Claude Code hook with a deny list,
-as a reference. Review fixed two gaps in the hook, aligned the README with the code, and changed the
-INDEX hook to fire only before a `rex` command. Decision logged.
+as a reference. The INDEX hook fires only before a `rex` command. Decision logged.
 
-A security review after the push found three more bypasses: a line continuation, an option value
-attached to its flag such as `-bblock:other`, and a command that clears or changes `REX_BLOCK`. All
-are fixed and tested, and a mutation pass caught 8 of 8 new mutants. A second round found that a continuation
-inside a word, as in `re\` before `x` on the next line, still got through, and so did `env` with
-bundled flags and `exec -c`. Fixed, and 3 of 3 mutants caught. A third round found that the join also
-merged a comment line into the next command. The hook now reads a command both joined and as typed,
-and the stricter reading wins. 3 of 3 mutants caught. A fourth round found a comment line followed
-by a continuation inside a word. A third reading drops the backslash at the end of comment lines and
-then joins. Extra readings can only make the result stricter.
+Review and four rounds of automated security review after the push closed bypasses in the hook:
+help flags inside sent text, `-S` and `-C` in the ask tier, values attached to flags, line
+continuations, comment lines, and commands that change `REX_BLOCK` or the environment. The hook
+now reads each command three ways, and the strictest reading wins. 106 tests pass, and every
+mutant was caught. Pushed at `873e50e`.
 
-**Not yet verified:** the hook installed on a device. No adopting agent has run under these rules
-yet.
+**Proposed, not ratified:** fix later findings only when a refused command gets through as free,
+and list the rest as known gaps. A text check stays a guardrail, and the sandbox is the boundary.
+
+**Not yet verified:** the operator is testing the rules with the agent-manager. Open checks: the
+hook inside a real Claude Code session, the deny-list syntax `Bash(rex send:*)` on its own with the
+hook removed, and how often the hook refuses a harmless command, such as a commit message that
+names a refused command.
 
 ## 2026-12-26 — Ask before an action leaves the project
 
