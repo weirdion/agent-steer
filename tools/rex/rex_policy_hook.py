@@ -61,6 +61,9 @@ TARGET_FLAGS = re.compile(r"(?:^|\s)(?:-[a-zA-Z]*[bswSC]|--(?:block|session|wind
 # Direct use of the server, without the CLI.
 SOCKET_HINTS = re.compile(r"server\.sock|REX_SERVER\s*=|/api/control|com\.superlogical\.rex")
 
+# The backslash at the end of a line that holds a `#` comment: bash does not continue it.
+COMMENT_TAIL = re.compile(r"(?m)^(?=(?:[^\n]*\s)?#)([^\n]*?)\\$")
+
 # A command that sets, clears or reads into REX_BLOCK, or clears the environment, can point
 # a bare `rex capture` at another pane. A plain `$REX_BLOCK` or `${REX_BLOCK}` only reads it.
 EXPANDS_BLOCK = re.compile(r"\$\{?REX_BLOCK\}?")
@@ -153,12 +156,17 @@ def classify(command: str) -> tuple[int, list[str]]:
 
     A line continuation joins two lines, also inside a word: `re\\` and `x` on the next line
     run `rex`. But bash does not join inside a comment, and an even number of backslashes
-    leaves the newline. So the command is read twice, with the lines joined and as typed,
-    and the more restrictive reading wins.
+    leaves the newline. So the command is read three ways: as typed, with every
+    continuation joined, and joined after the backslash at the end of each comment line is
+    removed. The most restrictive reading wins.
     """
-    joined = re.sub(r"(?<!\\)((?:\\\\)*)\\\n", r"\1", command)
-    first, second = _classify_text(joined), _classify_text(command)
-    return first if first[0] >= second[0] else second
+    readings = [command, _join(command), _join(COMMENT_TAIL.sub(r"\1", command))]
+    return max((_classify_text(r) for r in readings), key=lambda result: result[0])
+
+
+def _join(text: str) -> str:
+    """Remove each backslash-newline that bash treats as a line continuation."""
+    return re.sub(r"(?<!\\)((?:\\\\)*)\\\n", r"\1", text)
 
 
 def _classify_text(command: str) -> tuple[int, list[str]]:

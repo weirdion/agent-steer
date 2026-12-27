@@ -47,6 +47,7 @@ def test_free(cmd):
     "rex capture -\\\nb other", "env -vi rex capture", "env -u X -i rex capture",
     "exec -c rex capture", "rex capture; exec -lc true",
     "exec -l -c rex capture", "exec -a x -c rex capture",
+    "# c\\\nrex capture -\\\nb other",
 ])
 def test_ask(cmd):
     assert classify(cmd)[0] == ASK, cmd
@@ -68,7 +69,7 @@ def test_ask(cmd):
     # a global flag before the subcommand
     "rex -v send x", "rex --color never new x",
     "rex new -Sstudio x", "rex new -S=studio x", "rex run -vS studio -- make", "rex new --server=x y",
-    "re\\\nx send x", "echo a\\\\\nrex send x", "# note\\\nrex send x", "echo a\\\r\nrex send x", "rex new -\\\nS studio x", "rex se\\\nnd x",
+    "re\\\nx send x", "echo a\\\\\nrex send x", "# note\\\nrex send x", "# note\\\nre\\\nx send x", "echo a\\\r\nrex send x", "rex new -\\\nS studio x", "rex se\\\nnd x",
     # -h or --help that is not right after the subcommand
     f"rex send -b {B} 'ls -h'", f"rex send hi -h",
     # another server or client, in any tier

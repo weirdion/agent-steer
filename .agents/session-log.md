@@ -17,7 +17,9 @@ are fixed and tested, and a mutation pass caught 8 of 8 new mutants. A second ro
 inside a word, as in `re\` before `x` on the next line, still got through, and so did `env` with
 bundled flags and `exec -c`. Fixed, and 3 of 3 mutants caught. A third round found that the join also
 merged a comment line into the next command. The hook now reads a command both joined and as typed,
-and the stricter reading wins. 3 of 3 mutants caught.
+and the stricter reading wins. 3 of 3 mutants caught. A fourth round found a comment line followed
+by a continuation inside a word. A third reading drops the backslash at the end of comment lines and
+then joins. Extra readings can only make the result stricter.
 
 **Not yet verified:** the hook installed on a device. No adopting agent has run under these rules
 yet.
