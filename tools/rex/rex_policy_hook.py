@@ -56,13 +56,15 @@ ASK_PAIRS = {
 # microphone, speaker.
 
 # Flags that point a command at another pane, session, client or server.
-TARGET_FLAGS = re.compile(r"(?:^|\s)(?:-[bswSC]\b|--(?:block|session|window|server|client)\b)")
+TARGET_FLAGS = re.compile(r"(?:^|\s)(?:-[a-zA-Z]*[bswSC]|--(?:block|session|window|server|client)\b)")
 
 # Direct use of the server, without the CLI.
 SOCKET_HINTS = re.compile(r"server\.sock|REX_SERVER\s*=|/api/control|com\.superlogical\.rex")
 
-# A command that sets REX_BLOCK can point a bare `rex capture` at another pane.
-SETS_BLOCK = re.compile(r"\bREX_BLOCK\s*=")
+# A command that sets, clears or reads into REX_BLOCK, or clears the environment, can point
+# a bare `rex capture` at another pane. A plain `$REX_BLOCK` or `${REX_BLOCK}` only reads it.
+EXPANDS_BLOCK = re.compile(r"\$\{?REX_BLOCK\}?")
+CLEARS_ENV = re.compile(r"\benv\s+(?:-i\b|-\s|--ignore-environment\b)")
 
 # `rex` as a command word: after start, whitespace, a separator, a quote, `(`, `$(`, `{`,
 # a backtick or a path slash. Not `prex`, `rex-open`, `rexx` or `$REX_BLOCK`.
@@ -70,13 +72,16 @@ REX_WORD = re.compile(r"""(?:^|(?<=[\s;&|(`'"/,\[{]))rex(?=$|[\s'"`),\]])""")
 TOKEN = re.compile(r"""[^\s'"`),;&|\]]+""")
 
 
-def _tokens_after(text: str, start: int, limit: int = 12) -> list[str]:
-    """Return the words after a `rex` match, up to the end of that command."""
+def _tokens_after(text: str, start: int) -> list[str]:
+    """Return the words after a `rex` match, up to the end of that command.
+
+    The `&` of a redirection such as `2>&1` or `&>` does not end the command.
+    """
     rest = text[start:]
-    end = re.search(r"[;&|\n`]|\$\(|\)", rest)
+    end = re.search(r"(?<![<>])&(?!>)|[;|\n`]|\$\(|\)", rest)
     if end:
         rest = rest[: end.start()]
-    return TOKEN.findall(rest)[:limit]
+    return TOKEN.findall(rest)
 
 
 GLOBAL_TARGETS = ("-S", "--server", "-C", "--client")
@@ -86,11 +91,16 @@ GROUPS = {first for first, _ in FREE_PAIRS | ASK_PAIRS}
 
 
 def _targets_other_server(words: list[str]) -> bool:
-    """True if a word before `--` points the call at another server or client."""
+    """True if a word before `--` points the call at another server or client.
+
+    This covers `-S x`, `-Sx`, `-S=x`, bundled short flags such as `-vS`, and the long forms.
+    """
     for w in words:
         if w == "--":
             return False
-        if w in GLOBAL_TARGETS or w.startswith(("--server=", "--client=")):
+        if w.startswith(("--server", "--client")):
+            return True
+        if re.fullmatch(r"-[a-zA-Z]*[SC].*", w) and not w.startswith("--"):
             return True
     return False
 
@@ -139,11 +149,15 @@ def classify_call(words: list[str]) -> tuple[int, str]:
 
 def classify(command: str) -> tuple[int, list[str]]:
     """Return the most restrictive tier in a Bash command, and the reasons for it."""
+    command = re.sub(r"\\\r?\n", " ", command)  # a line continuation joins one command
     tier, reasons = FREE, []
+    calls_rex = REX_WORD.search(command)
     if SOCKET_HINTS.search(command):
         tier, reasons = DENY, ["direct use of the Rex server socket"]
-    elif SETS_BLOCK.search(command) and REX_WORD.search(command):
-        tier, reasons = ASK, ["the command sets REX_BLOCK"]
+    elif calls_rex and "REX_BLOCK" in EXPANDS_BLOCK.sub("", command):
+        tier, reasons = ASK, ["the command changes REX_BLOCK"]
+    elif calls_rex and CLEARS_ENV.search(command):
+        tier, reasons = ASK, ["the command clears the environment"]
     for match in REX_WORD.finditer(command):
         t, why = classify_call(_tokens_after(command, match.end()))
         if t > tier:

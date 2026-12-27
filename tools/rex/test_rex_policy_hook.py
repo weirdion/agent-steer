@@ -26,6 +26,7 @@ def in_rex_pane(monkeypatch):
     "rex capture --trim", "rex block ls --json", "rex skill status",
     "/Applications/Rex.app/Contents/MacOS/rex whoami",
     "rex -h", "rex block call --help", "rex forward ssh-agent -h",
+    "rex capture --trim 2>&1", "echo $REX_BLOCK && rex whoami",
 ])
 def test_free(cmd):
     assert classify(cmd)[0] == FREE, cmd
@@ -37,6 +38,12 @@ def test_free(cmd):
     "rex open https://example.com",
     "rex run -- ls -h", "rex run -- grep -C 3 x file",
     "REX_BLOCK=block:other rex capture", "export REX_BLOCK=x; rex capture --trim",
+    "unset REX_BLOCK; rex capture", "env -u REX_BLOCK rex capture", "env -i rex capture",
+    "env - rex capture", "read REX_BLOCK; rex capture",
+    # attached values and line continuations
+    "rex capture -bblock:other", "rex capture -sother", "rex capture -tb other",
+    "rex capture \\\n  -b other", "rex capture --format text " * 1 + "--trim " * 12 + "-b other",
+    "rex new x 2>&1", "rex capture &> out -b other",
 ])
 def test_ask(cmd):
     assert classify(cmd)[0] == ASK, cmd
@@ -57,6 +64,7 @@ def test_ask(cmd):
     "rex ls; rex send x", "rex whoami | rex send", "rex new x; rex send x",
     # a global flag before the subcommand
     "rex -v send x", "rex --color never new x",
+    "rex new -Sstudio x", "rex new -S=studio x", "rex run -vS studio -- make", "rex new --server=x y",
     # -h or --help that is not right after the subcommand
     f"rex send -b {B} 'ls -h'", f"rex send hi -h",
     # another server or client, in any tier

@@ -11,6 +11,10 @@ agents use. `tools/rex/` holds the tiers for `rex` commands and a Claude Code ho
 as a reference. Review fixed two gaps in the hook, aligned the README with the code, and changed the
 INDEX hook to fire only before a `rex` command. Decision logged.
 
+A security review after the push found three more bypasses: a line continuation, an option value
+attached to its flag such as `-bblock:other`, and a command that clears or changes `REX_BLOCK`. All
+are fixed and tested, and a mutation pass caught 8 of 8 new mutants.
+
 **Not yet verified:** the hook installed on a device. No adopting agent has run under these rules
 yet.
 
