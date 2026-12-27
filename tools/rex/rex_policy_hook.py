@@ -64,8 +64,8 @@ SOCKET_HINTS = re.compile(r"server\.sock|REX_SERVER\s*=|/api/control|com\.superl
 # A command that sets, clears or reads into REX_BLOCK, or clears the environment, can point
 # a bare `rex capture` at another pane. A plain `$REX_BLOCK` or `${REX_BLOCK}` only reads it.
 EXPANDS_BLOCK = re.compile(r"\$\{?REX_BLOCK\}?")
-# `env` with any option, or `exec -c`, can clear or change the environment of the call.
-CLEARS_ENV = re.compile(r"\benv\s+-|\bexec\s+-[a-zA-Z]*c")
+# `env` or `exec` with any option can clear or change the environment of the call.
+CLEARS_ENV = re.compile(r"\benv\s+-|\bexec\s+-")
 
 # `rex` as a command word: after start, whitespace, a separator, a quote, `(`, `$(`, `{`,
 # a backtick or a path slash. Not `prex`, `rex-open`, `rexx` or `$REX_BLOCK`.
@@ -149,11 +149,20 @@ def classify_call(words: list[str]) -> tuple[int, str]:
 
 
 def classify(command: str) -> tuple[int, list[str]]:
-    """Return the most restrictive tier in a Bash command, and the reasons for it."""
-    # Join line continuations as bash does: an odd number of backslashes before a newline
-    # removes the last backslash and the newline, also inside a word: `re\` and `x` on the
-    # next line run `rex`. An even number leaves the newline, which ends the command.
-    command = re.sub(r"(?<!\\)((?:\\\\)*)\\\r?\n", r"\1", command)
+    """Return the most restrictive tier in a Bash command, and the reasons for it.
+
+    A line continuation joins two lines, also inside a word: `re\\` and `x` on the next line
+    run `rex`. But bash does not join inside a comment, and an even number of backslashes
+    leaves the newline. So the command is read twice, with the lines joined and as typed,
+    and the more restrictive reading wins.
+    """
+    joined = re.sub(r"(?<!\\)((?:\\\\)*)\\\n", r"\1", command)
+    first, second = _classify_text(joined), _classify_text(command)
+    return first if first[0] >= second[0] else second
+
+
+def _classify_text(command: str) -> tuple[int, list[str]]:
+    """Classify one reading of the command."""
     tier, reasons = FREE, []
     calls_rex = REX_WORD.search(command)
     if SOCKET_HINTS.search(command):

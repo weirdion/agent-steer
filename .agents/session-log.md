@@ -15,7 +15,9 @@ A security review after the push found three more bypasses: a line continuation,
 attached to its flag such as `-bblock:other`, and a command that clears or changes `REX_BLOCK`. All
 are fixed and tested, and a mutation pass caught 8 of 8 new mutants. A second round found that a continuation
 inside a word, as in `re\` before `x` on the next line, still got through, and so did `env` with
-bundled flags and `exec -c`. Fixed, and 3 of 3 mutants caught.
+bundled flags and `exec -c`. Fixed, and 3 of 3 mutants caught. A third round found that the join also
+merged a comment line into the next command. The hook now reads a command both joined and as typed,
+and the stricter reading wins. 3 of 3 mutants caught.
 
 **Not yet verified:** the hook installed on a device. No adopting agent has run under these rules
 yet.
