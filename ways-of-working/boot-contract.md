@@ -49,3 +49,5 @@ The practice is independent of which coding agent reads it. Different tools have
 Whether a given session actually honors the boot is a **shared responsibility** between operator and agent — the steer can't mechanically enforce it, and shouldn't try (brittle forcing functions are worse than the problem). The design bet is that *indexed, load-on-relevance* reading is cheap enough to honor by default, and the operator steers when it drifts.
 
 That bet is for guidance. A rule that must never break, such as no secret in a commit or no destructive command without the operator's yes, also deserves a hard check in the tool: a hook or a permission rule that blocks the action. Set it up per project or per device, where the tool's configuration lives. The steer states the rule, and the check enforces it.
+
+A rule that matches command names is a weak check. It sees the command as the agent typed it, so it misses the same program when a script runs it. A sandbox limits what the process can reach, whatever the program's name. Prefer a sandbox, plus an approval from the operator before a command runs outside it.

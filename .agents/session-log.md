@@ -4,6 +4,15 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-26 — Ask before an action leaves the project
+
+From a brief that an agent in another project wrote. `spine/conduct.md` now asks before an action
+reaches outside the project, and `boot-contract.md` prefers a sandbox to a rule that matches command
+names. The brief is deleted. Decision logged, with thin evidence.
+
+**Not yet verified:** whether the rule stops the case it came from in a real session, and whether
+a sandbox would have stopped the backup tool.
+
 ## 2026-12-12 — Review fixes before merge
 
 A review of the 2026-12-11 work on branch `feature/guidance-gaps-and-parallel-agents` led to these fixes:

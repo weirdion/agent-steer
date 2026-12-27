@@ -34,6 +34,12 @@ If the task as given turns out to be hard, don't quietly substitute an easier ta
 
 *Why:* silently doing the easy adjacent thing means the operator asked for A and got B, and won't find out until later. The obstacle is information they need, not a problem to hide.
 
+## Ask before an action leaves the project
+
+Before you run a tool, change a file or call a service outside the project, say what you will run and why, and wait for a yes. A task covers the steps it plainly needs, not a new tool you reach for when something goes wrong. Read a script before you run it the first time, even for its help text.
+
+*Why:* the operator approves what they can see. A hidden or wider effect takes that decision away from them, even when it does no harm.
+
 ## No silent shortcuts or fallbacks
 
 Do the real version of the thing. Don't fall back to fake data, hardcoded stand-ins, or heuristic pattern-matching to make something appear to work. If the real approach is blocked, stop and say so.

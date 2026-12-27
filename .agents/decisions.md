@@ -345,3 +345,24 @@ than none.
 **Rejected:** fixing it. That means maintaining a parser for a file of about 20 rows.
 
 **Evidence:** tested on copies. It missed four of six dropped rows.
+
+## 2026-12-26 — Ask before an action leaves the project
+
+**Decision:** `spine/conduct.md` has a rule to ask before an action reaches outside the project:
+running a tool, changing a file or calling a service. A task covers the steps it plainly needs. A
+script is read before its first run. `boot-contract.md` adds that a sandbox is a stronger hard check
+than a rule that matches command names.
+
+**Why:** the operator approves what they can see. The steer is tool-agnostic, so it cannot rely on
+one tool's own prompts.
+
+**Rejected:** the proposal's longer version. "Work freely inside the project" conflicts with the
+other spine rules. The list of what counts as outside invited too many requests. A separate
+`ways-of-working/` file would never load at the right moment, because the rule applies on every turn.
+
+**Evidence:** thin. Two cases in one session, by one agent in another project, written up as a brief.
+The agent ran an uninstall script with `-h` without reading it, and the script removed the
+operator's shell setup. While repairing it, the agent ran a system backup tool from a script, which
+showed the operator an unexplained prompt for a network volume. The rule is adopted because asking
+costs one line and a hidden effect can cost the operator's setup. The sandbox finding was tested
+with one tool, and whether a sandbox would have stopped the second case was not tested.
