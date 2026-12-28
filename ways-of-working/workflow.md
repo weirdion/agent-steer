@@ -87,7 +87,7 @@ Do the task in front of you. Don't fold in an ambitious refactor, delete adjacen
 
 ### Before you commit and push
 
-The code review can be thorough and the *staging* still wrong. Three checks that live outside the diff:
+The code review can be thorough and the *staging* still wrong. Four checks that live outside the diff:
 
 - **Review what you're staging, not only what you wrote.** Look at the actual staged set before
   committing; never stage everything blind. The thorough part is easy to get right while a stray file
@@ -96,6 +96,11 @@ The code review can be thorough and the *staging* still wrong. Three checks that
 - **Ask what *pushing* will do.** A push isn't inert — a pushed CI config runs, and can publish an
   artifact or trigger a downstream pipeline the moment it lands on the default branch. State what will
   run *before* pushing, not after it's already running.
+- **Leave the merge to the operator.** If the project merges through pull requests or merge
+  requests, do not merge one, and do not push to the default branch to get around it. Open the
+  request, then say that it is ready. The operator merges it, even when they told you to push. A
+  merge puts the change where it runs and where others build on it, and that decision is the
+  operator's.
 - **Check CI after pushing.** A pipeline that fails silently on every push, with nobody looking, is a
   standing failure dressed as background noise. Red CI is a finding, not scenery — confirm green, or
   treat the red as the outstanding item it is.

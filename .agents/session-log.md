@@ -4,6 +4,16 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-27 — The operator merges
+
+`workflow.md` now leaves the merge of a pull request or a merge request to the operator, and
+forbids a push to the default branch that gets around it. Projects without requests keep a direct
+push after a yes. A `.gitignore` now ignores `__pycache__/`. Decision logged.
+
+**Not yet verified:** the device deny list for `gh` and `glab` merges has not been tested on its
+own. Branch protection on the hosts was not checked. A merge done with `git push` still gets
+through on the device.
+
 ## 2026-12-26 (later) — Rex rules in `tools/rex/`
 
 From a draft by an agent in another project. `tools/` is a new top-level folder for tools that

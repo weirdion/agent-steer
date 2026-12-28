@@ -390,3 +390,21 @@ here found gaps that the tests missed. A `-h` inside sent text made a call free.
 not refuse a call of the ask tier. A bare `rex capture` without `REX_BLOCK`, or with `REX_BLOCK` set
 in the command, reads another pane. The draft also named `app`, which Rex 1.0.1 does not have. All
 are fixed and tested, and a mutation pass caught 12 of 12 mutants.
+
+## 2026-12-27 — The operator merges, not the agent
+
+**Decision:** `workflow.md` says that in a project that merges through pull requests or merge
+requests, the agent does not merge one, and does not push to the default branch to get around it.
+The operator merges, even after they approved a push. A project without requests, such as this
+steer, keeps its direct push to the default branch after the operator's yes.
+
+**Why:** a merge puts the change where it runs and where others build on it. The rule to ask
+before an action leaves the project lets the agent merge after a yes. This rule is stricter,
+because the operator keeps the merge for themselves.
+
+**Rejected:** a reference deny list for `gh` and `glab` in `tools/`. The check is a few lines of
+device configuration, and `tools/` holds guidance for a tool, not one rule. Branch protection on
+the host is the real check. A deny list on command names misses a merge done with `git push`.
+
+**Evidence:** the operator added deny rules for `gh pr merge` and `gh api` merge calls to their
+agent tool's settings. Review found that they did not cover `glab`, or a push to the default branch.
