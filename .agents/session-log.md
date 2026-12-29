@@ -4,6 +4,12 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-28 (evening) — A complexity check, and full review for every addition
+
+`self-review.md` has a check 8 for code: is the change more complex than the problem needs. It was
+tested against ten scenarios before it went in. `.agents/prompt.md` now asks for a full review of
+every new or changed rule in the steer. Both decisions logged.
+
 ## 2026-12-28 (later still) — The `judge-brief` skill
 
 `skills/judge-brief` points to the new section in `collaboration.md`, and it is listed in the INDEX

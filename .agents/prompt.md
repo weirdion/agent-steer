@@ -18,6 +18,10 @@ decision.
 
 ## Local to this repo
 
+- **Full review on every addition:** before you commit a new or changed rule, skill or tool
+  guidance in the steer, run all four passes of `ways-of-working/self-review.md` at full depth.
+  Other projects build on the steer, so a weak rule spreads. Typo and log-only fixes need only
+  the short pass.
 - **Public repo:** commit no personal details, no machine paths, and no names of other projects.
 - **No pull requests:** this repo pushes to `main` after the operator's yes. The push goes to
   every push URL of `origin`. Check each one after the push.

@@ -442,3 +442,34 @@ name.
 **Evidence:** a full review of the section found that its last sentence was unclear, which the
 operator also noticed. It also found that "decide the details yourself" could read as license to
 adopt a brief that the operator only asked about.
+
+## 2026-12-28 — A complexity check for code in self-review
+
+**Decision:** the Checks pass in `self-review.md` has an item 8, for code only. It asks whether the
+change is more complex than the problem needs. It works in both directions: too tangled, and too
+abstract. It defers to the project's convention and to the scope of the change, and reports other
+debt as findings.
+
+**Why:** the operator had asked for this lens by hand in several reviews. Items 6 and 7 cover
+shortcuts and redundancy, not code that is harder to read or change than it needs to be.
+
+**Rejected:** a fifth pass. Complexity is a defect in the work, so it belongs with the checks. A
+pass would also run on plans and docs, where it does not apply.
+
+**Evidence:** the first draft failed six of ten scenarios. It told the agent to simplify needed
+complexity, to merge code that only looks alike, to remove test seams, to break the project's
+convention, to refactor outside the change, and to hide a record's fields. The revised item handles
+all six. A rule for repeated setup in tests is left for a later testing section.
+
+## 2026-12-28 — Full review on every addition to the steer
+
+**Decision:** `.agents/prompt.md` says to run all four passes at full depth before a new or changed
+rule, skill or tool guidance is committed to the steer. Typo and log-only fixes need only the short
+pass.
+
+**Why:** other projects build on the steer, so a weak rule spreads. `self-review.md` already asks
+for all four passes on work that others build on. The local line removes the judgment call for
+this repo.
+
+**Evidence:** today the full review found real problems in each of the last two additions: two
+wording faults and an overreach in the brief rule, and six failed scenarios in the complexity check.

@@ -69,6 +69,19 @@ document or answer itself: its claims, its steps, its recommendation.
    reimplemented instead of reused, dead code, unused parameters or imports, leftover debugging, a
    check another path already guarantees. Delete or reuse it. Every line the next reader has to
    reason about should earn its place.
+8. **For code: is the change more complex than the problem needs?** Read the changed code as the
+   next maintainer, without the context you have now.
+   - If a unit takes more than one read, and the problem does not explain why, simplify it. If the
+     complexity is needed, say why in a comment.
+   - If one concept is spread across several places or hidden in conditionals, give it one name: a
+     function, a type or a module. Code that only looks alike is not one concept.
+   - If callers depend on how a unit works inside, put that behind its interface.
+   - Check the other direction too. A layer that only passes calls through, an abstraction that no
+     second caller or test needs, or an option that nobody sets is also debt.
+
+   If the pattern is the project's own convention, follow it, and report the debt as a finding.
+   Report debt outside the change as a finding too, and leave it for its own change. Judge by the
+   [engineering principles](../spine/principles.md), not by a metric.
 
 **Verify assumptions by reading the source, not by reasoning about it.** When the review turns up "I
 think the upstream returns X" — go read what it actually returns. Reasoning about behavior is how the
