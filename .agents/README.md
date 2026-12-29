@@ -10,6 +10,7 @@ Following the steer's own "recognize existing homes, don't manufacture layers" r
 
 | File | Purpose it serves |
 |---|---|
+| `prompt.md` | **Boot** — the read order for an agent that starts or resumes here. A generic boot paste points to it. |
 | `decisions.md` | **Decisions** — settled choices about the steer, with date and rationale. Append-only. |
 | `backlog.md` | **Backlog** — deferred steer work, each with why it's parked and what would pull it forward. |
 | `session-log.md` | **Live state** — what just changed in the steer and why; newest first. |

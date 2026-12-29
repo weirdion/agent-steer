@@ -4,6 +4,13 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-28 — A boot prompt in `.agents/prompt.md`
+
+`.agents/prompt.md` now holds the read order, so the generic boot paste that other projects use
+works here too. `.agents/README.md` stays, as the description of the directory. The operator
+confirmed that the `gh` and `glab` merge deny rules work in other projects. Branch protection on
+the hosts is still not checked.
+
 ## 2026-12-27 — The operator merges
 
 `workflow.md` now leaves the merge of a pull request or a merge request to the operator, and
