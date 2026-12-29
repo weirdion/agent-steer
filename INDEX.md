@@ -69,6 +69,7 @@ This is the only boot step that writes outside the project.
 | [skills/full-review](skills/full-review/SKILL.md) | [ways-of-working/self-review.md](ways-of-working/self-review.md), at full depth. |
 | [skills/record-lesson](skills/record-lesson/SKILL.md) | [ways-of-working/memory-discipline.md](ways-of-working/memory-discipline.md), before a lesson is recorded. |
 | [skills/technical-english](skills/technical-english/SKILL.md) | [ways-of-working/writing.md](ways-of-working/writing.md), for writing and rewriting. |
+| [skills/judge-brief](skills/judge-brief/SKILL.md) | [preferences/collaboration.md](preferences/collaboration.md#judge-a-brief-from-another-agent), when a brief from another agent arrives. |
 | [skills/security-threat-review](skills/security-threat-review/SKILL.md) | [ways-of-working/security-threat-review.md](ways-of-working/security-threat-review.md), on the target given. |
 
 ## Reference

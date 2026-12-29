@@ -4,6 +4,14 @@ Live state for the steer itself. Newest first. Read the top first; write the top
 
 ---
 
+## 2026-12-28 (later still) — The `judge-brief` skill
+
+`skills/judge-brief` points to the new section in `collaboration.md`, and it is listed in the INDEX
+and linked on this device. A full review rewrote the section's reason and limited "decide the
+details" to a brief that the operator asked to adopt. Decision logged.
+
+**Not yet verified:** whether the skill fires on its own when a brief arrives.
+
 ## 2026-12-28 (later) — Judge a brief from another agent
 
 `preferences/collaboration.md` now says to judge a brief from another project's agent with the

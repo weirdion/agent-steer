@@ -34,9 +34,9 @@ The reverse also holds, and it's the part agents get wrong: **the operator will 
 
 ## Judge a brief from another agent
 
-A brief, a draft or a proposal from an agent in another project is input, not a decision. That agent does not have this project's depth. Inspect the brief with the usual rigor. Check each claim against this project, fit the brief to what is here, and push back where it is wrong. This holds also when the operator pastes the brief in. Decide the details yourself, and bring back only the real forks and the risks.
+A brief, a draft or a proposal from another agent is input, not a decision. That agent usually works in another project and does not have this project's depth. Review the brief as you would review your own work. Check each claim against this project's code and records, and adapt the brief to how this project already works. Where the brief is wrong, say so and say why. This also holds when the operator pastes the brief in. When the operator asks you to adopt the brief, decide the details yourself, and bring back only the real forks and the risks.
 
-*Why:* the other agent wrote the brief without this project's context. If you apply it as given, its gaps come in with it. The operator passes on a brief so that it gets judged, not so that it gets applied. Questions about each detail give back work that the operator gave to the agent.
+*Why:* the other agent wrote the brief without this project's context. If you apply the brief as given, its gaps come in with it. The operator passes on a brief so that the agent with the depth judges it. A question to the operator about each detail hands that judgment back to them.
 
 ## Explain as you build when the operator is learning the stack
 

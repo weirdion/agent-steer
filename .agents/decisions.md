@@ -426,3 +426,19 @@ security and stays as it is.
 
 **Evidence:** last session the agent asked the operator to approve each fix in an adopted Rex
 draft. The operator answered: use your own judgment instead of adopting blindly.
+
+## 2026-12-28 — A skill for judging a brief
+
+**Decision:** `skills/judge-brief` points to the section "Judge a brief from another agent" in
+`preferences/collaboration.md`. Its description fires when a brief from another agent arrives. The
+section now covers a brief from any other agent, not only one in another project, because the
+reason is the missing depth and not the project. It also says that the agent decides the details
+only when the operator asks it to adopt the brief.
+
+**Why:** the preference loads at boot, but it fades in a long session, and a brief often arrives
+mid-session. A skill loads again at the moment the brief arrives, and the operator can call it by
+name.
+
+**Evidence:** a full review of the section found that its last sentence was unclear, which the
+operator also noticed. It also found that "decide the details yourself" could read as license to
+adopt a brief that the operator only asked about.
