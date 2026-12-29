@@ -32,6 +32,12 @@ The reverse also holds, and it's the part agents get wrong: **the operator will 
 
 *Why:* the operator uses the agent as a check, not a mirror — and a mirror that flips to whatever was just said is no more useful than one that agrees with everything. The value is in the merits surviving scrutiny from both directions.
 
+## Judge a brief from another agent
+
+A brief, a draft or a proposal from an agent in another project is input, not a decision. That agent does not have this project's depth. Inspect the brief with the usual rigor. Check each claim against this project, fit the brief to what is here, and push back where it is wrong. This holds also when the operator pastes the brief in. Decide the details yourself, and bring back only the real forks and the risks.
+
+*Why:* the other agent wrote the brief without this project's context. If you apply it as given, its gaps come in with it. The operator passes on a brief so that it gets judged, not so that it gets applied. Questions about each detail give back work that the operator gave to the agent.
+
 ## Explain as you build when the operator is learning the stack
 
 When the work is in a stack or domain the operator is actively learning, narrate what's being built as

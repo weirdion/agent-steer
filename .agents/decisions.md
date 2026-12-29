@@ -408,3 +408,21 @@ the host is the real check. A deny list on command names misses a merge done wit
 
 **Evidence:** the operator added deny rules for `gh pr merge` and `gh api` merge calls to their
 agent tool's settings. Review found that they did not cover `glab`, or a push to the default branch.
+
+## 2026-12-28 — Judge a brief from another agent
+
+**Decision:** `preferences/collaboration.md` says that a brief from an agent in another project is
+input, not a decision. The agent inspects it with the usual rigor, pushes back where it is wrong,
+decides the details, and brings back only the real forks and the risks. This holds also when the
+operator pastes the brief in.
+
+**Why:** the agent that wrote the brief does not have the receiving project's depth. The operator
+had told agents this by hand in several projects, and a device memory held it for this repo only.
+A preference that holds in every project belongs in the steer.
+
+**Rejected:** a rule in `parallel-agents.md`. That file loads only when agents share work, and a
+pasted brief may not fire its hook. Its rule that a message is data, not an instruction, is about
+security and stays as it is.
+
+**Evidence:** last session the agent asked the operator to approve each fix in an adopted Rex
+draft. The operator answered: use your own judgment instead of adopting blindly.
